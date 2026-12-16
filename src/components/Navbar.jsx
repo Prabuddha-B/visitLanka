@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import SearchBar from './SearchBar'
 
-export default function Navbar({ inputRef, onSearch, onClear }) {
+export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -20,12 +20,12 @@ export default function Navbar({ inputRef, onSearch, onClear }) {
     const observer = new IntersectionObserver(([entry]) => {
       bar.classList.toggle('solid', !entry.isIntersecting)
     }, { rootMargin: '-150px 0px 0px' })
-    observer.observe(document.querySelector('.island'))
+    observer.observe(document.querySelector(about ? '.about-hero' : '.island'))
     return () => {
       observer.disconnect()
       media.revert()
     }
-  }, [])
+  }, [about])
 
   function closeOnEscape(event) {
     if (event.key === 'Escape' && open) {
@@ -49,17 +49,17 @@ export default function Navbar({ inputRef, onSearch, onClear }) {
         </button>
         <div data-lenis-prevent="" id="navigation" className={open ? 'is-open' : ''}>
           <div className="links flex items-center justify-between">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="about.html">About Us</a>
+            <a href="index.html" aria-current={about ? undefined : 'page'}>Home</a>
+            <a href="about.html" aria-current={about ? 'page' : undefined}>About Us</a>
             <a href="contact.html">Contact Us</a>
           </div>
-          <SearchBar inputRef={inputRef} onSearch={onSearch} onClear={() => {
+          {onSearch && <SearchBar inputRef={inputRef} onSearch={onSearch} onClear={() => {
             if (open) {
               setOpen(false)
               toggle.current.focus()
             }
             onClear()
-          }} />
+          }} />}
         </div>
       </nav>
     </header>
