@@ -3,10 +3,11 @@ import { gsap } from 'gsap'
 import { sigiriya } from '../data/destinations'
 import DestinationScene from './DestinationScene'
 
-export default function Hero() {
+export default function Hero({ enhanced }) {
   const hero = useRef(null)
 
   useLayoutEffect(() => {
+    if (enhanced) return
     const context = gsap.context(() => {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -28,7 +29,7 @@ export default function Hero() {
       return () => media.revert()
     }, hero)
     return () => context.revert()
-  }, [])
+  }, [enhanced])
 
-  return <DestinationScene ref={hero} destination={sigiriya} />
+  return <DestinationScene enhanced={enhanced} ref={hero} destination={sigiriya} />
 }

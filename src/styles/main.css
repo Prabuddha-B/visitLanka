@@ -112,7 +112,8 @@ button:enabled, summary { cursor: pointer; }
   margin-bottom: 1.25em;
 }
 .greeting :lang(si) { font-weight: 500; letter-spacing: .08em; }
-.greeting span:last-child { letter-spacing: .46em; }
+.greeting-inner { gap: inherit; }
+.greeting span:last-child:not(.greeting-inner) { letter-spacing: .46em; }
 .hero :is(h1, h2) {
   margin-left: -.045em;
   font-size: clamp(5rem, 11.55vw, 11.25rem);
@@ -146,7 +147,7 @@ button:enabled, summary { cursor: pointer; }
 .marker-halo { opacity: .24; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html:not(.lenis) { scroll-behavior: smooth; }
   .links a::after { transition: transform 280ms ease-out; }
   .marker-halo { animation: pulse-halo 2.6s ease-in-out infinite alternate; }
   @keyframes pulse-halo { from { opacity: .14; } to { opacity: .34; } }
@@ -227,4 +228,34 @@ footer a { color: var(--gold); text-decoration: underline; }
   .tagline { font-size: 6svh; }
   .greeting { margin-bottom: .5em; }
   .indicators { margin-block: .75rem; }
+}
+
+/* Desktop journey. Normal document flow remains the default. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  left: 1rem;
+  padding: .75rem 1rem;
+  background: var(--jungle);
+  color: var(--ivory);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+
+.island.pinned {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--jungle);
+}
+.pinned .hero {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.pinned .hero:not(:first-child, .decoded) .scenery { visibility: hidden; }
+.pinned .indicators {
+  position: absolute;
+  inset: auto 0 0;
 }

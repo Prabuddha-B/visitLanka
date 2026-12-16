@@ -1,17 +1,13 @@
 import Navbar from './components/Navbar'
-import { destinations } from './data/destinations'
-import DestinationScene from './sections/DestinationScene'
-import Hero from './sections/Hero'
+import IslandJourney from './sections/IslandJourney'
 
 export default function App() {
   return (
     <>
+      <a href="#intro" className="skip-link">Skip to introduction</a>
       <Navbar />
       <main>
-        <Hero />
-        {destinations.map(destination => (
-          <DestinationScene key={destination.id} destination={destination} />
-        ))}
+        <IslandJourney />
         <div className="guide" id="intro" tabIndex={-1}>
           <section aria-labelledby="welcome">
             <p><span lang="si">ආයුබෝවන්</span> · Ayubowan · Welcome to Sri Lanka</p>

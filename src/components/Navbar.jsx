@@ -47,7 +47,7 @@ export default function Navbar() {
             <path d={open ? 'M4 4L20 20M4 20L20 4' : 'M1 6H23M1 12H23M1 18H23'} />
           </svg>
         </button>
-        <div id="navigation" className={open ? 'is-open' : ''}>
+        <div data-lenis-prevent="" id="navigation" className={open ? 'is-open' : ''}>
           <div className="links flex items-center justify-between">
             <a href="index.html" aria-current="page">Home</a>
             <a href="about.html">About Us</a>
