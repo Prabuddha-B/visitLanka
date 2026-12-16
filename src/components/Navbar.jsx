@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import SearchBar from './SearchBar'
 
-export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
+export default function Navbar({ about = false, contact = false, inputRef, onSearch, onClear }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -16,6 +16,8 @@ export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
       gsap.from(bar, { opacity: 0, duration: 0.85, ease: 'power2.out' })
     })
 
+    if (contact) return () => media.revert()
+
     // Switch to an opaque bar before the ivory content reaches the links.
     const observer = new IntersectionObserver(([entry]) => {
       bar.classList.toggle('solid', !entry.isIntersecting)
@@ -25,7 +27,7 @@ export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
       observer.disconnect()
       media.revert()
     }
-  }, [about])
+  }, [about, contact])
 
   function closeOnEscape(event) {
     if (event.key === 'Escape' && open) {
@@ -35,7 +37,7 @@ export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
   }
 
   return (
-    <header ref={header} className="site-header fixed inset-x-0 top-0 z-10">
+    <header ref={header} className={`site-header inset-x-0 top-0 z-10 ${contact ? 'sticky solid' : 'fixed'}`}>
       <nav aria-label="Main" onKeyDown={closeOnEscape} onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}>
@@ -49,9 +51,9 @@ export default function Navbar({ about = false, inputRef, onSearch, onClear }) {
         </button>
         <div data-lenis-prevent="" id="navigation" className={open ? 'is-open' : ''}>
           <div className="links flex items-center justify-between">
-            <a href="index.html" aria-current={about ? undefined : 'page'}>Home</a>
+            <a href="index.html" aria-current={about || contact ? undefined : 'page'}>Home</a>
             <a href="about.html" aria-current={about ? 'page' : undefined}>About Us</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="contact.html" aria-current={contact ? 'page' : undefined}>Contact Us</a>
           </div>
           {onSearch && <SearchBar inputRef={inputRef} onSearch={onSearch} onClear={() => {
             if (open) {
