@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import IslandJournal, { PrabuddhaLinkedIn } from './components/IslandJournal'
 import AboutJourney from './sections/AboutJourney'
 import useAboutMotion from './hooks/useAboutMotion'
 import { guidance, team } from './data/about'
@@ -103,12 +104,15 @@ function Team() {
                 <p>{person.detail}</p>
               </details>
               {person.github && (
-                <a href={person.github} aria-label="Prabuddha Bandara on GitHub">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.6v-2c-3.4.7-4.1-1.5-4.1-1.5-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.6.9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.8 7c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 5.5 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.5c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11 11 0 0 0 12 1Z" />
-                  </svg>
-                  GitHub
-                </a>
+                <div className="profile-links">
+                  <a href={person.github} aria-label="Prabuddha Bandara on GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.6v-2c-3.4.7-4.1-1.5-4.1-1.5-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.6.9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.8 7c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 5.5 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.5c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11 11 0 0 0 12 1Z" />
+                    </svg>
+                    GitHub
+                  </a>
+                  <PrabuddhaLinkedIn />
+                </div>
               )}
             </div>
           </article>
@@ -181,6 +185,7 @@ function About() {
       <main className="about" ref={page}>
         <AboutHero />
         <Story />
+        <IslandJournal />
         <AboutJourney />
         <Team />
         <Contributors />
