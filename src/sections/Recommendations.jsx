@@ -47,22 +47,20 @@ function message({ status, results, query }) {
   return `${results.length} ${results.length === 1 ? 'place' : 'places'} for “${query}”`
 }
 
-export default function Recommendations({ search }) {
+export default function Recommendations({ search, returnTo }) {
   const section = useRef(null)
   const heading = useRef(null)
-  const returnTo = useRef(null)
   const visible = search.status !== 'idle'
 
   useLayoutEffect(() => {
     if (visible) {
-      returnTo.current ??= window.scrollY
       heading.current.focus({ preventScroll: true })
       section.current.scrollIntoView({ behavior: 'instant' })
     } else if (returnTo.current !== null) {
       window.scrollTo({ top: returnTo.current, behavior: 'instant' })
       returnTo.current = null
     }
-  }, [search, visible])
+  }, [search, visible, returnTo])
 
   useLayoutEffect(() => {
     if (!search.results.length) return

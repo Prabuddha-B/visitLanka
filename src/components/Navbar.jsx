@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import SearchBar from './SearchBar'
 
-export default function Navbar({ onSearch, onClear }) {
+export default function Navbar({ inputRef, onSearch, onClear }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -53,7 +53,7 @@ export default function Navbar({ onSearch, onClear }) {
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
           </div>
-          <SearchBar onSearch={onSearch} onClear={() => {
+          <SearchBar inputRef={inputRef} onSearch={onSearch} onClear={() => {
             if (open) {
               setOpen(false)
               toggle.current.focus()

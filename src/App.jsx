@@ -1,46 +1,45 @@
+import { useRef } from 'react'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import IslandJourney from './sections/IslandJourney'
+import Discovery from './sections/Discovery'
 import Recommendations from './sections/Recommendations'
 import useRecommendations from './hooks/useRecommendations'
 
 export default function App() {
   const { search, submit, clear } = useRecommendations()
+  const input = useRef(null)
+  const categoryButton = useRef(null)
+  const returnTo = useRef(null)
+
+  function startSearch(query) {
+    // Capture the position before results inserted above the cards shift the page.
+    returnTo.current ??= window.scrollY
+    submit(query)
+  }
+
+  function explore(event) {
+    categoryButton.current = event.currentTarget
+    input.current.value = event.currentTarget.value
+    startSearch(input.current.value)
+  }
+
+  function clearSearch() {
+    clear()
+    categoryButton.current?.focus({ preventScroll: true })
+    categoryButton.current = null
+  }
 
   return (
     <>
       <a href="#intro" className="skip-link">Skip to introduction</a>
-      <Navbar onSearch={submit} onClear={clear} />
+      <Navbar inputRef={input} onSearch={startSearch} onClear={clearSearch} />
       <main>
         <IslandJourney />
-        <Recommendations search={search} />
-        <div className="guide" id="intro" tabIndex={-1}>
-          <section aria-labelledby="welcome">
-            <p><span lang="si">ආයුබෝවන්</span> · Ayubowan · Welcome to Sri Lanka</p>
-            <h2 id="welcome">From the tea hills to the tide</h2>
-            <p>Catch the morning train to Ella, walk through the cave temples of Dambulla or watch the fishing boats come home in Mirissa.</p>
-            <p>Search for a beach, temple or country to discover places in Sri Lanka and beyond. You can also try a city like Kandy or Toronto.</p>
-          </section>
-
-          <section>
-            <h2>Three ways to see the island</h2>
-            <details>
-              <summary>South coast · Mirissa</summary>
-              <p>Start with a barefoot walk along the bay. Stay for sunset when the palms cast long shadows across the sand.</p>
-            </details>
-            <details>
-              <summary>Cultural Triangle · Dambulla</summary>
-              <p>Look up inside the cave temples. Painted figures follow the curves of the rock overhead.</p>
-            </details>
-            <details>
-              <summary>Hill country · Ella</summary>
-              <p>Follow the hillside paths to a viewpoint above Nine Arch Bridge and watch the train round the bend.</p>
-            </details>
-          </section>
-        </div>
+        <Recommendations search={search} returnTo={returnTo} />
+        <Discovery onExplore={explore} />
       </main>
-      <footer>
-        <p>Developed by <a href="https://github.com/Prabuddha-B">Prabuddha Bandara (@Prabuddha-B)</a></p>
-      </footer>
+      <Footer />
     </>
   )
 }

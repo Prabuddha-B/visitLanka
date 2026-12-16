@@ -1,4 +1,4 @@
-﻿export default function SearchBar({ onSearch, onClear }) {
+﻿export default function SearchBar({ inputRef, onSearch, onClear }) {
   function submit(event) {
     event.preventDefault()
     onSearch(event.currentTarget.elements.q.value)
@@ -13,7 +13,7 @@
           <circle cx="10" cy="10" r="8" />
           <path d="m16 16 7 7" />
         </svg>
-        <input type="search" id="query" name="q" placeholder="Find a destination" required />
+        <input ref={inputRef} type="search" id="query" name="q" placeholder="Find a destination" required />
       </label>
       <button type="submit">Search</button>
       <button type="reset">Clear</button>

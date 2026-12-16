@@ -154,15 +154,100 @@ button:enabled, summary { cursor: pointer; }
   @keyframes drift { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
 }
 
-/* Original introduction and highlights */
-.guide { max-width: 54rem; margin: auto; padding: max(6rem, 8vw) 6vw 5rem; }
-.guide h2 { font: 600 clamp(2rem, 4vw, 3.4rem)/1.1 var(--editorial); margin: .4em 0; }
-.guide p { margin: 1rem 0; line-height: 1.8; }
-.guide section + section { margin-top: 3rem; }
-.guide details { border-top: 1px solid #193c3244; padding: 1rem 0; }
-.guide summary { font-weight: 700; }
-footer { background: var(--forest); color: var(--ivory); text-align: center; padding: 2rem; }
-footer a { color: var(--gold); text-decoration: underline; }
+/* Island discovery */
+.discovery, .footer-main, .footer-credits {
+  width: min(88%, 78rem);
+  margin-inline: auto;
+}
+.discovery { padding: max(8rem, 10.5vw) 0 clamp(5rem, 8vw, 9rem); }
+.discovery:focus-visible { outline: 0; }
+.discovery:focus-visible h2 { text-decoration: underline 1px #a5833f; text-underline-offset: .12em; }
+.discovery-intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: end;
+  gap: 6vw;
+  margin: 1.2rem 0 clamp(2rem, 3.5vw, 4rem);
+}
+.discovery-intro h2 {
+  font: 600 clamp(3rem, 5.65vw, 5.6rem)/.95 var(--editorial);
+  letter-spacing: -.04em;
+}
+.discovery-intro em { display: block; color: var(--forest); font-weight: 500; }
+.discovery-intro p { color: #40564c; line-height: 1.8; max-width: 48ch; }
+.discovery-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 2rem); }
+.category-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  overflow: hidden;
+  height: clamp(20rem, 30vw, 28rem);
+  border-radius: 1.1rem;
+  background: var(--forest);
+  color: white;
+  font: 500 clamp(2.25rem, 3.4vw, 3.6rem)/1 var(--editorial);
+  letter-spacing: -.03em;
+  scroll-margin-top: 10rem;
+}
+.category-card img, .category-card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.category-card::after {
+  content: "";
+  background: linear-gradient(transparent 35%, #071d1638 58%, #031710df);
+}
+.category-card svg { width: .65em; margin-bottom: .16em; color: var(--gold); }
+.category-card:focus-visible { outline-color: var(--terracotta); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category-card img { transition: transform .9s ease; }
+  .category-card:hover img { transform: scale(1.045); }
+}
+
+/* Homepage footer */
+.site-footer { background: var(--jungle); color: var(--ivory); }
+.footer-main, .footer-credits, .footer-main nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.footer-main { padding: clamp(3rem, 5vw, 5rem) 0; }
+.footer-main p { margin-top: .85rem; font: italic 500 1.55rem/1.3 var(--editorial); }
+.footer-main nav { gap: clamp(1.5rem, 3vw, 3.5rem); }
+.footer-main nav a { padding-block: .75rem; }
+.footer-credits {
+  border-top: 1px solid #e8c87855;
+  padding: 1.7rem 0 2rem;
+  color: #d3dad4;
+  font-size: .9rem;
+}
+.footer-credits a, .site-footer a:hover { color: var(--gold); }
+.footer-credits a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .discovery-intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .discovery-intro p { max-width: 65ch; }
+  .discovery-intro em { display: inline; }
+  .category-card { padding: 1rem; font-size: 2rem; }
+}
+@media (max-width: 700px) {
+  .discovery { padding-top: 7rem; }
+  .discovery-intro h2 { font-size: clamp(2.4rem, 11vw, 3.75rem); }
+  .discovery-intro em { display: block; }
+  .discovery-cards { grid-template-columns: 1fr; }
+  .category-card { height: clamp(15rem, 68vw, 21rem); font-size: 2.6rem; padding: 1.5rem; }
+  .footer-main, .footer-credits { flex-direction: column; align-items: start; }
+  .footer-main nav { flex-wrap: wrap; gap: 1.25rem; font-size: .93rem; }
+  .footer-credits { gap: .6rem; }
+}
 
 @media (max-width: 1150px) {
   .links { gap: 2vw; }
