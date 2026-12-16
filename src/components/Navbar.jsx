@@ -1,10 +1,31 @@
-﻿import { useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import SearchBar from './SearchBar'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
+
+  const header = useRef(null)
+
+  useLayoutEffect(() => {
+    const bar = header.current
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(bar, { opacity: 0, duration: 0.85, ease: 'power2.out' })
+    })
+
+    function updateBackground() {
+      bar.classList.toggle('scrolled', window.scrollY > 24)
+    }
+    updateBackground()
+    window.addEventListener('scroll', updateBackground, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateBackground)
+      media.revert()
+    }
+  }, [])
 
   function closeOnEscape(event) {
     if (event.key === 'Escape' && open) {
@@ -14,7 +35,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="site-header relative z-10">
+    <header ref={header} className="site-header fixed inset-x-0 top-0 z-10">
       <nav aria-label="Main" onKeyDown={closeOnEscape} onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}>
