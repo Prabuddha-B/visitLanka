@@ -1,25 +1,24 @@
 import Navbar from './components/Navbar'
 import IslandJourney from './sections/IslandJourney'
+import Recommendations from './sections/Recommendations'
+import useRecommendations from './hooks/useRecommendations'
 
 export default function App() {
+  const { search, submit, clear } = useRecommendations()
+
   return (
     <>
       <a href="#intro" className="skip-link">Skip to introduction</a>
-      <Navbar />
+      <Navbar onSearch={submit} onClear={clear} />
       <main>
         <IslandJourney />
+        <Recommendations search={search} />
         <div className="guide" id="intro" tabIndex={-1}>
           <section aria-labelledby="welcome">
             <p><span lang="si">ආයුබෝවන්</span> · Ayubowan · Welcome to Sri Lanka</p>
             <h2 id="welcome">From the tea hills to the tide</h2>
             <p>Catch the morning train to Ella, walk through the cave temples of Dambulla or watch the fishing boats come home in Mirissa.</p>
             <p>Search for a beach, temple or country to discover places in Sri Lanka and beyond. You can also try a city like Kandy or Toronto.</p>
-          </section>
-
-          <section id="recommendations" aria-labelledby="results-heading" hidden>
-            <h2 id="results-heading">Travel recommendations</h2>
-            <p id="search-status" role="status"></p>
-            <div id="results"></div>
           </section>
 
           <section>

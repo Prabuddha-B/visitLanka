@@ -1,6 +1,11 @@
-﻿export default function SearchBar() {
+﻿export default function SearchBar({ onSearch, onClear }) {
+  function submit(event) {
+    event.preventDefault()
+    onSearch(event.currentTarget.elements.q.value)
+  }
+
   return (
-    <form role="search" className="search flex items-center" onSubmit={event => event.preventDefault()}>
+    <form role="search" className="search flex items-center" onSubmit={submit} onReset={onClear} noValidate>
       <label htmlFor="query" className="relative flex min-w-0 flex-1 items-center">
         <span className="sr-only">Find a destination</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
@@ -10,7 +15,7 @@
         </svg>
         <input type="search" id="query" name="q" placeholder="Find a destination" required />
       </label>
-      <button type="submit" disabled>Search</button>
+      <button type="submit">Search</button>
       <button type="reset">Clear</button>
     </form>
   )

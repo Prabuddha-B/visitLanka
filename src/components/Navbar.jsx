@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import SearchBar from './SearchBar'
 
-export default function Navbar() {
+export default function Navbar({ onSearch, onClear }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -16,13 +16,13 @@ export default function Navbar() {
       gsap.from(bar, { opacity: 0, duration: 0.85, ease: 'power2.out' })
     })
 
-    function updateBackground() {
-      bar.classList.toggle('scrolled', window.scrollY > 24)
-    }
-    updateBackground()
-    window.addEventListener('scroll', updateBackground, { passive: true })
+    // Switch to an opaque bar before the ivory content reaches the links.
+    const observer = new IntersectionObserver(([entry]) => {
+      bar.classList.toggle('solid', !entry.isIntersecting)
+    }, { rootMargin: '-150px 0px 0px' })
+    observer.observe(document.querySelector('.island'))
     return () => {
-      window.removeEventListener('scroll', updateBackground)
+      observer.disconnect()
       media.revert()
     }
   }, [])
@@ -53,7 +53,13 @@ export default function Navbar() {
             <a href="about.html">About Us</a>
             <a href="contact.html">Contact Us</a>
           </div>
-          <SearchBar />
+          <SearchBar onSearch={onSearch} onClear={() => {
+            if (open) {
+              setOpen(false)
+              toggle.current.focus()
+            }
+            onClear()
+          }} />
         </div>
       </nav>
     </header>
