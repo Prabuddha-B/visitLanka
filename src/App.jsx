@@ -18,6 +18,7 @@ export default function App() {
     submit(query)
   }
 
+  // Discovery cards and the navbar share one search. Reflect the card selection in the visible input.
   function explore(event) {
     categoryButton.current = event.currentTarget
     input.current.value = event.currentTarget.value

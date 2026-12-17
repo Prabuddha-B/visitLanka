@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { sigiriya } from '../data/destinations'
 import DestinationScene from './DestinationScene'
 
+// Earlier hero implementation. The current homepage renders the layered Sigiriya scene in IslandJourney.jsx.
 export default function Hero({ enhanced }) {
   const hero = useRef(null)
 

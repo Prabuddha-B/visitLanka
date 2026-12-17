@@ -1,0 +1,73 @@
+.atlas{--signal:#ffe396;--mist:#d3863b25;--paper:#fff9e8;--edge-a:5vw}
+[data-theme=dark] .atlas{--signal:var(--accent);--mist:#00365933;--paper:var(--primary)}
+.atlas .hero{height:100svh;min-height:0;isolation:isolate;position:relative;overflow:hidden}
+.atlas.pinned .hero{position:absolute}
+.atlas .scenery{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.atlas .scenery:after,.atlas-plane:before{content:'';position:absolute;inset:0;pointer-events:none}
+.atlas .scenery:after{background:linear-gradient(#03151ae8,transparent 19%,transparent 61%,#011214e8),radial-gradient(ellipse 28% 44% at 86% 60%,#02191599,transparent)}
+.atlas .hero:nth-child(n+3) .scenery:after{background:linear-gradient(#03151ae8,transparent 25%,transparent 60%,#011214e8),linear-gradient(90deg,#02191570,transparent 40%,#0113178a)}
+.atlas .hero:nth-child(2) .scenery:after{background:linear-gradient(#03151ae8,transparent 24%,transparent 65%,#011214ed),linear-gradient(90deg,#001b17a8,transparent 60%,#001b1780)}
+.atlas .landscape{display:block;width:100%;height:100%;object-fit:cover}
+.atlas-plane{filter:none;position:relative;isolation:isolate;container-type:size}
+.atlas-plane img{max-width:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
+.atlas-plane:before{z-index:-1;background:linear-gradient(#05212a94,#09262b55 32%,transparent 51%),var(--mist)}
+/* The foreground repeats the photo above the title. Recheck the clipping polygon if the Sigiriya image changes. */
+.atlas-plane .atlas-summit{z-index:1;clip-path:polygon(42% 26.3%,45% 26.1%,46% 27.7%,49% 26.7%,50% 28%,52% 27.5%,55% 29%,57% 30.6%,59% 35%,60.6% 41%,62% 48%,34% 48%,36% 45%,38% 38%,39.5% 34%,40.4% 28.5%);width:max(100cqw,182.04444cqh);height:max(54.93164cqw,100cqh);left:50%;top:0;transform:translateX(-50%);mask-image:linear-gradient(black 30%,transparent 46%)}
+.atlas-title{position:absolute;top:max(100px,13%);width:100%;text-align:center;color:var(--paper);font-family:var(--editorial);text-shadow:0 3px 24px #12232740}
+.atlas-title .greeting-inner{font:600 clamp(11px,1vw,17px) Manrope,sans-serif;color:#ffdf94;letter-spacing:.33em;display:flex;justify-content:center;align-items:center;gap:1.3em;text-shadow:0 1px 6px #111}
+.atlas-title .greeting-inner:before,.atlas-title .greeting-inner:after{content:'';width:5vw;height:1px;background:currentColor}
+.atlas-title [lang]{letter-spacing:normal}
+.atlas #sigiriya h1{font:500 min(18.5vw,32svh)/.93 var(--editorial);margin:0;letter-spacing:-.055em}
+.atlas-title h1 span{display:inline-block}
+.island.atlas .hero[id] .hero-copy{position:absolute;grid-row:auto;inset: auto auto 37% 5vw;margin:0;color:var(--paper)}
+.island.atlas #sigiriya .hero-copy{bottom:17%}
+.atlas .hero .tagline{font:italic 500 clamp(23px,2.8vw,50px)/1.1 var(--editorial)}
+.island.atlas .hero:is(#mirissa,#yala) .hero-copy{left:auto;right:5vw;text-align:right}
+.atlas-ui{position:absolute;inset:0;pointer-events:none;color:var(--paper);z-index:4}
+.atlas-map{position:absolute;right:9%;top:43%;text-align:center;font:500 4svh/1 var(--editorial);text-shadow:0 2px 8px black}
+.atlas-map svg{display:block;height:26svh;margin:auto;color:#ffe09a;filter:drop-shadow(0 1px 3px #061617)}
+.atlas-map small{display:block;font:600 1.5svh Manrope,sans-serif;letter-spacing:.19em;margin:1.4svh 0;color:#ffe09a}
+.atlas-leg,.atlas-pulse{stroke:var(--signal);stroke-width:2}
+.atlas-pulse{fill:var(--signal);opacity:.35;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.atlas-pulse{animation:beacon 2.3s ease-in-out infinite alternate}}
+@keyframes beacon{to{opacity:.12;transform:scale(1.4)}}
+.atlas:is([data-chapter="2"],[data-chapter="3"]).pinned .atlas-map,.atlas :is(#mirissa,#yala) .atlas-map{left:8%;right:auto}
+.atlas .atlas-ui .atlas-bar{position:absolute;grid-row:auto;inset:auto 5vw 4svh;display:flex;align-items:center;gap:8vw;margin:0;pointer-events:auto;color:inherit}
+.atlas-stops,.atlas-arrows{display:flex;align-items:center;justify-content:space-between}
+.atlas-stops{flex:1;position:relative}
+.atlas-stops:before{content:'';position:absolute;left:12.5%;right:12.5%;top:11px;height:1px;background:#edd295bb}
+.atlas .atlas-bar .explore{font:500 clamp(17px,1.6vw,28px)/1.1 var(--editorial);letter-spacing:0;color:inherit;text-decoration:none;text-align:center;position:relative}
+.atlas-stops a{width:25%}
+.atlas-stops a:before{content:'';display:block;margin:5px auto 9px;width:13px;height:13px;box-sizing:border-box;border:2px solid #f6d68a;background:#112624;border-radius:50%}
+.atlas-stops a:is([aria-current],:hover):before{background:white;border-color:var(--signal);box-shadow:0 0 0 5px #ffffff26,0 0 19px 4px var(--signal)}
+.atlas-arrows{gap:12px}
+.atlas .atlas-arrows a{display:grid;place-items:center;border:1px solid currentColor;color:var(--signal);border-radius:50%;width:46px;height:46px}
+.atlas .atlas-arrows a:hover{background:var(--signal);color:#071b21}
+
+.atlas-title h1 span { scale: 1.22 1; }
+.atlas .atlas-map { background: radial-gradient(ellipse,#0214199c,transparent 72%); color:#fff8db; }
+.atlas-map svg { stroke-width:1.5; }
+.atlas .atlas-bar a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.atlas .atlas-ui .atlas-bar .explore { display:grid; gap:0; }
+.atlas-title { top:max(10.3%,78px,calc(14.4vw - 16svh)); }
+.atlas #sigiriya h1 { font-size:min(15.5vw,20svh); letter-spacing:-.035em; }
+@media(max-width:960px),(max-aspect-ratio:1/1) {
+  .atlas-map,.atlas-arrows { display:none; }
+  .atlas .atlas-ui .atlas-bar { inset:auto 2vw 4svh; }
+  .island.atlas .hero:is(#sigiriya,#ella,#mirissa,#yala) .hero-copy {
+    bottom:18%; left:6%; right:auto; text-align:left;
+  }
+  .atlas-title { top: max(80px, calc(27svh - 15vw - 18px)); }
+  .atlas-title h1 span { scale:1; }
+  .atlas #sigiriya h1 { font-size:min(20vw,19svh); }
+  .atlas-title .greeting-inner { font-size:10px; gap:.7em; }
+  .atlas .hero .tagline { font-size:6vw; }
+  .atlas .hero .scenery:after { background:linear-gradient(#01181ed9,transparent 26%,transparent 49%,#011416ed); }
+}
+@media(max-height:600px) {
+  .atlas-title { top:max(68px, 14%); }
+  .atlas-map,.atlas-title .greeting-inner { display:none; }
+  .atlas .hero .tagline { font-size:5svh; }
+  .island.atlas .hero[id] .hero-copy { bottom:25%; }
+  .atlas #sigiriya h1 { font-size:23svh; }
+}

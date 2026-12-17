@@ -1,6 +1,7 @@
+// Each row stores the year, title, story, image path relative to public/images, and alternative text.
 export const milestones = [
   ['2019', 'The first train notes', 'We began in Kandy with a notebook of favourite stops on the railway to Ella. Friends passed it along, adding walks and places to eat.', 'recommendations/ella.webp', 'Nine Arch Bridge winding through the forest at Ella'],
-  ['2022', 'Across the island', 'We followed the tracks to the coast and headed inland to Dambulla. Local writers and photographers helped turn our notes into an island guide.', 'mirissa.webp', 'The palm-lined coastline of Mirissa at sunset'],
+  ['2022', 'Across the island', 'We followed the tracks to the coast and headed inland to Dambulla. Local writers and photographers helped turn our notes into an island guide.', 'mirissa.webp', 'Turquoise water swirling around boulders off Mirissa Beach'],
   ['2025', 'Beyond Sri Lanka', 'Readers planning their first trips abroad inspired us to add city guides for Japan, Canada and Australia, each with local times and tips.', 'recommendations/sydney.webp', 'Sydney Opera House on the harbour'],
 ]
 

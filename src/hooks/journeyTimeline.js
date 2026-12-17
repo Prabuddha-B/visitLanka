@@ -1,7 +1,8 @@
 import { gsap } from 'gsap'
 
-const transitions = [0.20, 0.45, 0.70]
-const duration = 0.07
+// Each value starts a crossfade as a fraction of the pinned scroll distance. The active stop changes halfway through.
+const transitions = [0.18, 0.43, 0.68]
+const duration = 0.11
 const midpoint = duration / 2
 
 export function createJourneyTimeline(viewport, scenes, setActive) {
@@ -16,6 +17,7 @@ export function createJourneyTimeline(viewport, scenes, setActive) {
     const index = transitions.filter(start => progress >= start + midpoint).length
     if (index === current) return
     current = index
+    // During a crossfade only the active scene should be reachable by keyboard or screen reader.
     scenes.forEach((scene, i) => { scene.inert = i !== index })
     setActive(index)
   }
@@ -26,7 +28,7 @@ export function createJourneyTimeline(viewport, scenes, setActive) {
     gsap.timeline({ defaults: { opacity: 0, duration: 0.85, ease: 'power2.out' } })
       .from('.greeting-inner', { y: 12 }, 0.12)
       .from('h1 span', { y: 28 }, 0.24)
-      .from('h1 + .tagline span', { y: 14 }, 0.46)
+      .from('#sigiriya .tagline span', { y: 14 }, 0.46)
     gsap.from(viewport.querySelector('.indicators'), { opacity: 0, duration: 0.85, delay: 0.7 })
   }
 
@@ -54,21 +56,26 @@ export function createJourneyTimeline(viewport, scenes, setActive) {
 
   // A one-unit track keeps all positions normalised, including the final hold.
   timeline.to({}, { duration: 1 }, 0).addLabel(scenes[0].id, 0)
+  // Keep the route and the layered title on the same scrubbed timeline as the photographs.
+  const legs = viewport.querySelectorAll('.atlas-leg')
+  timeline.to(viewport.querySelector('.atlas-title'), { yPercent: -12, duration: .24, ease: 'none' }, 0)
   transitions.forEach((start, i) => {
     const next = i + 1
     const end = start + duration
     const holdStart = i === 0 ? 0 : transitions[i - 1] + duration
     timeline
       .addLabel(scenes[next].id, end)
+      .fromTo(legs[i], { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration, ease: 'none', immediateRender: false }, start)
       .fromTo(pictures[i], { scale: 1, yPercent: 0 },
-        { scale: 1.065, yPercent: -2, duration: end - holdStart, immediateRender: false }, holdStart)
+        { scale: 1.05, yPercent: -1.7, duration: end - holdStart, immediateRender: false }, holdStart)
       // The previous photograph stays opaque beneath the incoming layer.
       .fromTo(layers[next], { opacity: 0 }, { opacity: 1, duration }, start)
-      .fromTo(pictures[next], { scale: 1.07, yPercent: 2 },
+      .fromTo(pictures[next], { scale: 1.055, yPercent: 1.8 },
         { scale: 1, yPercent: 0, duration }, start)
-      .to(copy[i], { opacity: 0, y: -36, duration: 0.025, stagger: 0.004 }, start)
-      .fromTo(copy[next], { opacity: 0, y: 42 },
-        { opacity: 1, y: 0, duration: 0.027, stagger: 0.004 }, start + midpoint)
+      .to(copy[i], { opacity: 0, y: -24, duration: 0.04, stagger: 0.006 }, start)
+      .fromTo(copy[next], { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.043, stagger: 0.006 }, start + midpoint)
   })
   timeline.addLabel('complete', 0.95)
   updateChapter(timeline.scrollTrigger.progress)

@@ -24,7 +24,7 @@ function AboutHero() {
   return (
     <div className="about-hero">
       <img src={images + 'ella.webp'} fetchPriority="high"
-        alt="A blue train crossing Nine Arch Bridge in the misty hills of Ella" />
+        alt="Nine Arch Bridge curving through sunlit tea terraces near Ella" />
       <div className="about-width">
         <p className="results-label">About VisitLanka</p>
         <h1>
@@ -55,7 +55,7 @@ function Story() {
       </div>
       <figure className="story-photos">
         <div className="story-main">
-          <img loading="lazy" src={images + 'mirissa.webp'} alt="Sunset over a palm-lined bay and the curving beach at Mirissa" />
+          <img loading="lazy" src={images + 'mirissa.webp'} alt="Turquoise water swirling around boulders off Mirissa Beach" />
         </div>
         <div className="story-inset">
           <img loading="lazy" src={images + 'recommendations/mirissa.webp'} alt="Coconut palms above the ocean at Mirissa" />
@@ -122,6 +122,7 @@ function Team() {
   )
 }
 
+// One index controls both the visible answer and the accessibility state of its accordion button.
 function Contributors() {
   const [open, setOpen] = useState(0)
   return (
@@ -153,6 +154,7 @@ const kandyTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
 })
 
+// The address is illustrative. The map and external link point to central Kandy.
 function Office() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
@@ -190,6 +192,12 @@ function About() {
         <Team />
         <Contributors />
         <Office />
+        <details className="about-width photo-credit">
+          <summary>Photography acknowledgement</summary>
+          <p>Ella &middot; <a href="https://commons.wikimedia.org/wiki/File:Nine_Arches_Bridge.jpg">Nine Arches Bridge</a> by
+            Surangi Kasturirathne, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+            Converted to WebP with responsive cropping and colour grading on the homepage.</p>
+        </details>
       </main>
       <Footer />
     </>

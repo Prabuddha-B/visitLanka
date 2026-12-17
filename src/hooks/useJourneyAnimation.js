@@ -74,6 +74,7 @@ export default function useJourneyAnimation(ref, enhanced, setActive) {
     refresh()
     document.fonts.ready.then(refresh)
 
+    // Pinned scenes share one screen position. Convert each timeline label into a scroll offset for deep links.
     function position(id) {
       if (id === 'intro') return intro.getBoundingClientRect().top + window.scrollY
       const time = timeline.labels[id]
@@ -81,6 +82,7 @@ export default function useJourneyAnimation(ref, enhanced, setActive) {
       return trigger.start + (trigger.end - trigger.start) * time / timeline.duration()
     }
 
+    // Intercept ordinary clicks only so modified clicks can still open a destination in another tab.
     function navigate(event) {
       const link = event.target.closest('a.explore, a.skip-link')
       if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return

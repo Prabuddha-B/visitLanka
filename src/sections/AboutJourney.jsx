@@ -27,6 +27,7 @@ export default function AboutJourney() {
     return () => media.revert()
   }, [index])
 
+  // Only the selected year is in the Tab order. Arrow keys move both selection and focus.
   function selectWithKeyboard(event) {
     const targets = {
       ArrowLeft: (index + count - 1) % count,

@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function useAboutMotion(page) {
   useLayoutEffect(() => {
+    // Scope the animations to this page so reverting the media context restores its static layout.
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.headline-mask > *', {

@@ -93,6 +93,7 @@
 .contact-email svg { width: 1rem; }
 .contact-email span { font-size: .8rem; }
 .contact-email a:hover, .contact-email button:hover, .social-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+/* Floating labels depend on the blank placeholder and a label immediately following each control in ContactForm.jsx. */
 .contact-field { position: relative; margin-bottom: .95rem; }
 .contact-field :is(input, textarea, select) {
   width: 100%;

@@ -52,6 +52,7 @@ export default function Recommendations({ search, returnTo }) {
   const heading = useRef(null)
   const visible = search.status !== 'idle'
 
+  // Focus the result summary for keyboard users. Clear restores the original scroll position.
   useLayoutEffect(() => {
     if (visible) {
       heading.current.focus({ preventScroll: true })

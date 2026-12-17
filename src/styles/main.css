@@ -1,5 +1,7 @@
 @import "tailwindcss";
+@source not "../../TEMP";
 
+/* Shared light palette and typography. Dark overrides live in public/theme.css and hero layout rules in sections/Atlas.css. */
 :root {
   --jungle: #0b211b;
   --forest: #193c32;
@@ -24,13 +26,10 @@ button:enabled, summary { cursor: pointer; }
   color: var(--ivory);
 }
 
-.landscape { object-position: var(--desktop-position); }
-.shade {
-  background:
-    linear-gradient(90deg, rgb(2 19 15 / var(--left-shade)), rgb(4 26 20 / 40%) 28%, transparent 58%),
-    linear-gradient(180deg, rgb(3 17 16 / var(--top-shade)), transparent 16%, transparent 71%, rgb(2 16 12 / 61%));
+.landscape {
+  object-position: var(--desktop-position);
+  filter: saturate(.92) contrast(1.035) sepia(.045);
 }
-
 /* Navigation */
 .site-header { color: var(--ivory); }
 .site-header.solid { background: var(--jungle); }
@@ -63,7 +62,7 @@ button:enabled, summary { cursor: pointer; }
   .site-header nav { padding-inline: 3.75vw; }
 }
 .menu-toggle { display: none; }
-.site-header a:hover, .search button:hover:enabled, .menu-toggle:hover { color: var(--gold); }
+.site-header a:hover, .search button[type="reset"]:hover:enabled, .menu-toggle:hover { color: var(--gold); }
 
 .search { width: 33.5vw; gap: 1vw; }
 .search input {
@@ -93,6 +92,7 @@ button:enabled, summary { cursor: pointer; }
   font-weight: 700;
   color: white;
 }
+.search button[type="submit"]:hover { background: #9c381b; }
 .search button[type="reset"] { margin-left: .65vw; }
 
 /* Editorial text */
@@ -280,12 +280,9 @@ button:enabled, summary { cursor: pointer; }
 
 @media (max-aspect-ratio: 1/1) {
   .landscape { object-position: var(--mobile-position); }
-  .shade {
-    background: linear-gradient(180deg, #04181299, transparent 22%, transparent 39%, rgb(4 24 18 / var(--portrait-shade)) 66%, #041812dc);
-  }
   .hero { grid-template-rows: 1fr auto auto; }
   .hero-copy { bottom: 0; margin-block: 3rem 12svh; }
-  #ella .hero-copy { margin-bottom: 8svh; }
+  :where(:not(.atlas)) > #ella .hero-copy { margin-bottom: 8svh; }
   .hero :is(h1, h2) { font-size: 18vw; }
   .tagline { font-size: 6vw; }
   .greeting { font-size: clamp(.75rem, 2.3vw, 1rem); gap: 1.4em; }
@@ -473,4 +470,45 @@ button:enabled, summary { cursor: pointer; }
   .card-photo { height: clamp(12rem, 52vw, 17rem); }
   .place-info span { font-size: .84rem; }
   .place-info time { font-size: .78rem; }
+}
+
+/* VisitLanka photographic journey */
+.island #sigiriya { --ink: 9 31 25; --glint:#ffe297; --spot:12% 64% }
+.island #ella { --ink: 4 27 21; --glint:#e6eca9; --spot:14% 52% }
+.island #mirissa { --ink: 0 43 47; --glint:#afffeb; --spot:88% 52% }
+.island #yala { --ink: 21 16 11; --glint:#ffd091; --spot:87% 54% }
+.island .hero .shade {
+  background:linear-gradient(180deg,rgb(4 24 21 / var(--top-shade)),transparent 23%,transparent 72%,#021411d9),
+    radial-gradient(ellipse 57% 62% at var(--spot),rgb(var(--ink) / var(--left-shade)),rgb(var(--ink) / .52) 45%,transparent 90%);
+}
+.island .hero-copy { text-shadow:0 2px 24px #00151066; margin-inline:6vw }
+.island .hero-copy :is(h1,h2){letter-spacing:-.04em;font-weight:500}
+.island .tagline {margin-top:.21em}
+.island .greeting {color:var(--glint);font-size:clamp(.75rem,1vw,1.05rem);gap:1.1em}
+.island .greeting::before {content:'';width:clamp(30px,4vw,80px);height:1px;background:currentColor}
+@media (min-aspect-ratio:1001/1000) {
+  .island :is(#mirissa,#yala) .hero-copy {text-align:right;justify-self:end}
+  .island :is(#mirissa,#yala) .greeting {justify-content:flex-end}
+  .island :is(#mirissa,#yala) .greeting::before {order:2}
+  .island:where(:not(.atlas)) > #sigiriya .hero-copy {bottom:-9svh}
+  .island:where(:not(.atlas)) > #yala .hero-copy {bottom:2svh}
+  .island #yala .tagline {font-size:min(3.2vw,3.1rem)}
+}
+@media (max-aspect-ratio:1/1) {
+  .island .hero .shade {background:linear-gradient(#031815cf,transparent 24%,transparent 43%,rgb(var(--ink) / var(--portrait-shade)) 68%,#031512ed)}
+  .island .hero-copy {margin-block:1rem 7svh}
+  .island:where(:not(.atlas)) > #ella .hero-copy {margin-bottom:5svh}
+  .island .greeting {gap:.85em;letter-spacing:.1em}
+  .island .greeting span:last-child:not(.greeting-inner) {letter-spacing:.24em}
+  .island .hero-copy :is(h1,h2) {font-size:min(19vw,12svh)}
+  .island .tagline {font-size:min(7vw,4.8svh)}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .island:where(:not(.atlas)) > #sigiriya .hero-copy{bottom:0}
+  .island .greeting{margin-bottom:.4rem}
+  .island .tagline{font-size:5svh}
+}
+@media(min-width:971px){
+  .site-header:not(.solid):has(.search) .search input{background:#04221e66;backdrop-filter:blur(12px);border-color:#fff9}
+  .site-header:not(.solid):has(.search) nav{background:linear-gradient(#02161338,transparent);text-shadow:0 1px 8px #00191880}
 }

@@ -1,3 +1,4 @@
+import ThemeToggle from './ThemeToggle'
 import { gsap } from 'gsap'
 import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
@@ -63,6 +64,7 @@ export default function Navbar({ about = false, contact = false, inputRef, onSea
             onClear()
           }} />}
         </div>
+        <ThemeToggle />
       </nav>
     </header>
   )

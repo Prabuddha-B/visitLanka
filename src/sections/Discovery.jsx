@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
+// Names double as search queries. Images come from public/images/recommendations.
 const categories = [
   { name: 'Beaches', image: 'mirissa', position: '50% 63%' },
   { name: 'Temples', image: 'temple-of-the-tooth', position: '68% 50%' },

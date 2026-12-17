@@ -1,3 +1,4 @@
+// Apply the same cleanup to the query and stored names so commas and spacing do not affect matches.
 export function normalize(value) {
   return value.toLowerCase().replace(/[,\s-]+/g, ' ').trim()
 }
@@ -7,6 +8,7 @@ export function searchRecommendations(data, input) {
   if (!query) return []
 
   const { beaches, temples, countries } = data
+  // Countries contain nested cities. Each city becomes one recommendation card.
   const cities = countries.flatMap(country => country.cities)
   if (['beach', 'beaches'].includes(query)) return beaches
   if (['temple', 'temples'].includes(query)) return temples

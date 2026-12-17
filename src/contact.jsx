@@ -14,6 +14,7 @@ const kandyTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
 })
 
+// Schedule each update at the next minute boundary regardless of when the visitor opened the page.
 function KandyClock() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {

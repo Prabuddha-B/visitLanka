@@ -10,3 +10,10 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local imports and test output
+/TEMP/
+/coverage/
+/test-results/
+/playwright-report/
+*.tsbuildinfo

@@ -5,12 +5,14 @@ const idle = { status: 'idle', query: '', results: [] }
 
 export default function useRecommendations() {
   const [search, setSearch] = useState(idle)
+  // Keep parsed JSON across searches. Clear resets the results but keeps the data.
   const cache = useRef(null)
   const request = useRef(null)
 
   useEffect(() => () => request.current?.abort(), [])
 
   async function submit(input) {
+    // Cancel any pending fetch so its response cannot replace a newer search.
     request.current?.abort()
     const query = input.trim().replace(/\s+/g, ' ')
     if (!normalize(query)) {

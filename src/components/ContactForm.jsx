@@ -15,6 +15,7 @@ function validationMessage(field) {
   return ''
 }
 
+// Open a draft in the visitor's mail app. Encode each value separately so punctuation cannot add URL parameters.
 function draftUrl(form) {
   const data = new FormData(form)
   const enquiry = data.get('enquiry') || 'General enquiry'
@@ -81,6 +82,7 @@ export default function ContactForm() {
     window.location.href = draftUrl(form)
   }
 
+  // Validate on blur first. Once checked, update the field's feedback as the visitor types.
   function fieldProps(name) {
     return {
       id: name, name, required: true, placeholder: ' ',

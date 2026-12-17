@@ -1,4 +1,5 @@
 ﻿export default function SearchBar({ inputRef, onSearch, onClear }) {
+  // Form submission handles both Enter and the Search button without reloading the page.
   function submit(event) {
     event.preventDefault()
     onSearch(event.currentTarget.elements.q.value)

@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState } from 'react'
 
 export const TimeContext = createContext(null)
 
+// LocalClocks supplies one shared instant. Each destination's IANA zone determines its local offset.
 function LocalTime({ timeZone }) {
   const now = useContext(TimeContext)
   const format = useMemo(() => new Intl.DateTimeFormat('en-GB', {

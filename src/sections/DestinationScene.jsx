@@ -10,6 +10,7 @@ export function SceneControls({ chapter, next }) {
   )
 }
 
+// Used by the earlier Hero component. Edit IslandJourney.jsx for the current Atlas scenes.
 export default function DestinationScene({ destination, ref, enhanced }) {
   const { id, chapter, category, name, tagline, image, alt, desktop, mobile, gradient, next } = destination
   const first = chapter === 1

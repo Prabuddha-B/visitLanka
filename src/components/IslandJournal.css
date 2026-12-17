@@ -1,21 +1,78 @@
 .vl-journal{background:var(--ivory);color:var(--jungle);padding:clamp(42px,5vw,84px) 0;overflow:hidden}
-.vl-head{width:min(86%,76rem);margin:0 auto 2rem;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.vl-head span,.vl-track small{font:700 11px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a04325}
+.vl-head{width:min(86%,76rem);margin:0 auto;display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.vl-head span,.vl-window small{font:700 11px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#993f21}
 .vl-head span:before{content:'';display:inline-block;width:38px;height:1px;background:#b49352;vertical-align:middle;margin-right:14px}
 .vl-head h2{font:500 clamp(40px,5vw,84px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:14px 0 0}
 .vl-head em{color:#286050}
-.vl-head button{background:var(--jungle);color:#fff8df;border:0;border-radius:50px;padding:14px 23px;cursor:pointer;font:600 13px Manrope,sans-serif;white-space:pre;width:112px}
-.vl-head button:hover{background:#a04325}
-.vl-window{overflow-x:auto;overscroll-behavior-x:contain;overflow-anchor:none;scrollbar-width:none;scroll-behavior:auto;--h:clamp(196px,21vw,342px)}
+.vl-window{overflow:clip;touch-action:pan-y pinch-zoom;overflow-anchor:none;scrollbar-width:none;scroll-behavior:auto;--h:clamp(196px,21vw,342px)}
 .vl-window:focus-visible,.vl-head button:focus-visible{outline:3px solid #bc602b;outline-offset:-3px}
-.vl-track,.vl-track>div{display:flex;width:max-content;align-items:center}
-.vl-track figure{position:relative;margin:0 16px 0 0;overflow:hidden;border-radius:14px;background:#15392f;height:var(--h);width:calc(var(--h)*1.48)}
-.vl-track figure:nth-child(even){height:calc(var(--h)*1.17);width:calc(var(--h)*.85)}
-.vl-track img{width:100%;height:100%;object-fit:cover;display:block}
-.vl-track figcaption{position:absolute;inset:auto 0 0;padding:56px 16px 14px;background:linear-gradient(transparent,#021a16e8);color:white;font:500 clamp(19px,1.6vw,28px) 'Cormorant Garamond',Georgia,serif}
-.vl-track small{color:#ffdd88;margin-right:10px;vertical-align:middle}
+
+.vl-window figure{position:relative;margin:0;overflow:hidden;border-radius:14px;background:#15392f;height:var(--h);width:calc(var(--h)*1.48)}
+.vl-window figure:nth-child(even){height:calc(var(--h)*1.17);width:calc(var(--h)*.85)}
+.vl-window img{width:100%;height:100%;object-fit:cover;display:block}
+.vl-window figcaption{position:absolute;inset:auto 0 0;padding:56px 16px 14px;background:linear-gradient(transparent,#021a16e8);color:white;font:500 clamp(19px,1.6vw,28px) 'Cormorant Garamond',Georgia,serif}
+.vl-window small{color:#ffdd88;margin-right:10px;vertical-align:middle}
 .profile-links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .vl-linkedin{display:inline-flex;align-items:center;gap:7px;font:600 14px Manrope,sans-serif;color:#15503e}
 .vl-linkedin b{background:#15503e;color:white;border-radius:3px;padding:1px 4px}
 .vl-linkedin:hover{text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){.vl-track img{transition:transform .75s ease}.vl-track figure:hover img{transform:scale(1.055)}.vl-journal{animation:vlRise .65s ease-out}@keyframes vlRise{from{opacity:0;transform:translateY(12px)}}}
+
+.vl-controls { display: flex; align-items: center; gap: .65rem; }
+.vl-controls small { margin-right: .6rem; letter-spacing: .05em; }
+.vl-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--jungle);
+  color: var(--gold);
+  border-radius: 50%;
+  border: 1px solid #e8c87888;
+}
+.vl-controls button:hover { box-shadow: 0 0 16px #c3944366; }
+.vl-count {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #ac8b48;
+  border-radius: 50%;
+  font: 700 .75rem Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .vl-count { color: var(--gold); border-color: #f4d58d80; }
+.vl-window {
+  cursor: grab;
+  user-select: none;
+  padding: 52px max(7%, 50% - 38rem);
+  --rim: #ffe5a5;
+  --halo: #d7ac5466;
+}
+[data-theme="dark"] .vl-window { --rim: var(--accent); --halo: #2de2c54a; }
+.vl-track, .vl-group { display: flex; align-items: center; width: max-content; }
+/* Include the trailing gap in each measured group so spacing stays even across the wrap. */
+.vl-group { position: relative; gap: 20px; padding-right: 20px; flex: none; }
+.vl-window.dragging { cursor: grabbing; }
+.vl-window figure { flex: none; }
+@media (max-width: 400px) {
+  .vl-controls { gap: .4rem; }
+  .vl-controls small { margin-right: 0; font-size: .72rem; }
+  .vl-count { width: 50px; height: 50px; font-size: .68rem; }
+}
+@media (hover: hover) {
+  .vl-window:not(.dragging) figure:hover {
+    box-shadow: 0 0 0 1px var(--rim), 0 5px 24px var(--halo);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+
+  .vl-window figcaption { bottom: -6px; padding-bottom: 20px; }
+  .vl-window:not(.dragging) :is(figure, img, figcaption) {
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  @media (hover: hover) {
+    .vl-window:not(.dragging) figure:hover { transform: translateY(-10px) scale(1.035); }
+    .vl-window:not(.dragging) figure:hover img { transform: scale(1.05); }
+    .vl-window:not(.dragging) figure:hover figcaption { transform: translateY(-5px); }
+  }
+}
