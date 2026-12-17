@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local imports and test output
+/TEMP/
+/coverage/
+/test-results/
+/playwright-report/
+*.tsbuildinfo

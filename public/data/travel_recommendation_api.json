@@ -1,0 +1,331 @@
+{
+  "beaches": [
+    {
+      "id": "mirissa-beach",
+      "name": "Mirissa Beach",
+      "category": "beach",
+      "country": "Sri Lanka",
+      "location": "Mirissa",
+      "description": "A crescent of sand curves between rocky headlands on Sri Lanka’s southern coast.",
+      "image": "images/recommendations/mirissa.webp",
+      "timeZone": "Asia/Colombo",
+      "travelTip": "Walk the bay in the late afternoon and stay for sunset.",
+      "keywords": [
+        "mirissa",
+        "south coast",
+        "sunset"
+      ],
+      "imageAlt": "Coconut palms overlooking the ocean from a red-earth headland in Mirissa",
+      "imagePosition": "50% 66%"
+    },
+    {
+      "id": "unawatuna-beach",
+      "name": "Unawatuna Beach",
+      "category": "beach",
+      "country": "Sri Lanka",
+      "location": "Unawatuna",
+      "description": "A palm-lined bay just southeast of Galle, with beach cafés tucked behind the sand.",
+      "image": "images/recommendations/unawatuna.webp",
+      "timeZone": "Asia/Colombo",
+      "travelTip": "Combine a morning on the beach with an afternoon in Galle Fort.",
+      "keywords": [
+        "unawatuna",
+        "south coast"
+      ],
+      "imageAlt": "Aerial view of waves breaking along the palm-lined coast at Unawatuna",
+      "imagePosition": "50% 53%"
+    },
+    {
+      "id": "bentota-beach",
+      "name": "Bentota Beach",
+      "category": "beach",
+      "country": "Sri Lanka",
+      "location": "Bentota",
+      "description": "On the southwest coast, a long sandy shoreline stretches south from the Bentota River mouth.",
+      "image": "images/recommendations/bentota.webp",
+      "timeZone": "Asia/Colombo",
+      "travelTip": "Allow time to explore the river as well as the oceanfront.",
+      "keywords": [
+        "bentota",
+        "southwest coast"
+      ],
+      "imageAlt": "A paraglider above the long forest-lined beach at Bentota",
+      "imagePosition": "50% 25%"
+    },
+    {
+      "id": "bora-bora",
+      "name": "Bora Bora",
+      "category": "beach",
+      "country": "French Polynesia",
+      "location": "Leeward Islands",
+      "description": "A turquoise lagoon surrounds the volcanic island of Bora Bora, with Mount Otemanu rising above it.",
+      "image": "images/recommendations/bora-bora.webp",
+      "timeZone": "Pacific/Tahiti",
+      "travelTip": "Visit Matira Beach for a view across the lagoon from the main island.",
+      "keywords": [
+        "matira beach",
+        "lagoon",
+        "bora-bora"
+      ],
+      "imageAlt": "Overwater bungalows and mountains across the blue lagoon at Bora Bora",
+      "imagePosition": "50% 94%"
+    }
+  ],
+  "temples": [
+    {
+      "id": "temple-of-the-sacred-tooth-relic",
+      "name": "Temple of the Sacred Tooth Relic",
+      "category": "temple",
+      "country": "Sri Lanka",
+      "location": "Kandy",
+      "description": "This Buddhist temple beside Kandy Lake houses a revered tooth relic of the Buddha.",
+      "image": "images/recommendations/temple-of-the-tooth.webp",
+      "timeZone": "Asia/Colombo",
+      "travelTip": "Cover shoulders and knees and leave shoes at the designated entrance.",
+      "keywords": [
+        "sri dalada maligawa",
+        "tooth temple",
+        "temple of the tooth",
+        "sacred tooth"
+      ],
+      "imageAlt": "The illuminated octagonal pavilion and white walls of the Temple of the Tooth",
+      "imagePosition": "50% 64%"
+    },
+    {
+      "id": "dambulla-cave-temple",
+      "name": "Dambulla Cave Temple",
+      "category": "temple",
+      "country": "Sri Lanka",
+      "location": "Dambulla",
+      "description": "Five cave shrines hold Buddhist sculptures and murals painted along the natural rock ceilings.",
+      "image": "images/recommendations/dambulla.webp",
+      "timeZone": "Asia/Colombo",
+      "travelTip": "Bring socks for the sun-warmed stone after removing your shoes.",
+      "keywords": [
+        "dambulla",
+        "golden temple of dambulla",
+        "cave temple"
+      ],
+      "imageAlt": "Buddha statues and a stupa beneath painted cave ceilings in Dambulla",
+      "imagePosition": "50% 60%"
+    },
+    {
+      "id": "angkor-wat",
+      "name": "Angkor Wat",
+      "category": "temple",
+      "country": "Cambodia",
+      "location": "Siem Reap",
+      "description": "Moats, carved galleries and lotus-shaped towers surround this Khmer temple near Siem Reap.",
+      "image": "images/recommendations/angkor-wat.webp",
+      "timeZone": "Asia/Phnom_Penh",
+      "travelTip": "Allow time to follow the bas-reliefs along the outer galleries.",
+      "keywords": [
+        "angkor",
+        "khmer",
+        "siem reap"
+      ],
+      "imageAlt": "Large carved stone faces on temple towers at Angkor",
+      "imagePosition": "50% 46%"
+    },
+    {
+      "id": "kinkaku-ji",
+      "name": "Kinkaku-ji",
+      "category": "temple",
+      "country": "Japan",
+      "location": "Kyoto",
+      "description": "The gold-covered upper floors of this Zen Buddhist pavilion reflect in a garden pond in northern Kyoto.",
+      "image": "images/recommendations/kinkaku-ji.webp",
+      "timeZone": "Asia/Tokyo",
+      "travelTip": "Follow the garden path for a second view of the pavilion across the water.",
+      "keywords": [
+        "golden pavilion",
+        "kinkakuji",
+        "rokuon-ji"
+      ],
+      "imageAlt": "The golden pavilion of Kinkaku-ji reflected in a pond",
+      "imagePosition": "50% 18%"
+    }
+  ],
+  "countries": [
+    {
+      "id": "sri-lanka",
+      "name": "Sri Lanka",
+      "cities": [
+        {
+          "id": "kandy",
+          "name": "Kandy",
+          "category": "city",
+          "country": "Sri Lanka",
+          "location": "Central Province",
+          "description": "A lakeside city ringed by hills, Kandy is home to the Temple of the Sacred Tooth Relic.",
+          "image": "images/recommendations/kandy.webp",
+          "timeZone": "Asia/Colombo",
+          "travelTip": "Start at the lake and walk to the temple precinct before exploring the market.",
+          "keywords": [
+            "kandy lake",
+            "hill country"
+          ],
+          "imageAlt": "An elephant crossing the street in front of a white colonial building in Kandy",
+          "imagePosition": "50% 75%"
+        },
+        {
+          "id": "ella",
+          "name": "Ella",
+          "category": "city",
+          "country": "Sri Lanka",
+          "location": "Uva Province",
+          "description": "Tea gardens and misty ridges surround this hill town on the railway to Badulla.",
+          "image": "images/recommendations/ella.webp",
+          "timeZone": "Asia/Colombo",
+          "travelTip": "Leave time for the walk to a viewpoint above Nine Arch Bridge.",
+          "keywords": [
+            "nine arch bridge",
+            "tea plantations",
+            "highlands",
+            "train"
+          ],
+          "imageAlt": "Nine Arch Bridge curving through the forest toward a tunnel in Ella",
+          "imagePosition": "50% 51%"
+        },
+        {
+          "id": "galle",
+          "name": "Galle",
+          "category": "city",
+          "country": "Sri Lanka",
+          "location": "Southern Province",
+          "description": "Galle Fort brings together ocean-facing ramparts, narrow streets and a lighthouse.",
+          "image": "images/recommendations/galle.webp",
+          "timeZone": "Asia/Colombo",
+          "travelTip": "Walk the ramparts near sunset, starting at the clock tower.",
+          "keywords": [
+            "galle fort",
+            "south coast",
+            "lighthouse"
+          ],
+          "imageAlt": "Aerial view of the red roofs and coastal ramparts of Galle Fort",
+          "imagePosition": "50% 54%"
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "cities": [
+        {
+          "id": "toronto",
+          "name": "Toronto",
+          "category": "city",
+          "country": "Canada",
+          "location": "Ontario",
+          "description": "Explore neighbourhood markets and the Lake Ontario waterfront beneath the CN Tower.",
+          "image": "images/recommendations/toronto.webp",
+          "timeZone": "America/Toronto",
+          "travelTip": "Pair a waterfront walk with a ferry ride to the Toronto Islands.",
+          "keywords": [
+            "cn tower",
+            "toronto islands"
+          ],
+          "imageAlt": "Toronto skyline and CN Tower reflected in the water",
+          "imagePosition": "50% 48%"
+        },
+        {
+          "id": "vancouver",
+          "name": "Vancouver",
+          "category": "city",
+          "country": "Canada",
+          "location": "British Columbia",
+          "description": "Forested headlands and mountain views frame this Pacific port city.",
+          "image": "images/recommendations/vancouver.webp",
+          "timeZone": "America/Vancouver",
+          "travelTip": "Choose a stretch of the Stanley Park seawall for a morning walk.",
+          "keywords": [
+            "stanley park",
+            "seawall"
+          ],
+          "imageAlt": "The illuminated dome of Science World reflected in False Creek in Vancouver",
+          "imagePosition": "50% 45%"
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "name": "Japan",
+      "cities": [
+        {
+          "id": "tokyo",
+          "name": "Tokyo",
+          "category": "city",
+          "country": "Japan",
+          "location": "Kanto",
+          "description": "Tokyo’s rail lines connect the old shopping streets of Asakusa with the lights of Shibuya.",
+          "image": "images/recommendations/tokyo.webp",
+          "timeZone": "Asia/Tokyo",
+          "travelTip": "Explore nearby neighbourhoods together to spend less time changing trains.",
+          "keywords": [
+            "asakusa",
+            "shibuya"
+          ],
+          "imageAlt": "Mount Fuji beyond cherry blossoms and a red pagoda at sunset",
+          "imagePosition": "50% 43%"
+        },
+        {
+          "id": "kyoto",
+          "name": "Kyoto",
+          "category": "city",
+          "country": "Japan",
+          "location": "Kansai",
+          "description": "Wooden townhouses, gardens and temple paths trace the history of Japan’s former capital.",
+          "image": "images/recommendations/kyoto.webp",
+          "timeZone": "Asia/Tokyo",
+          "travelTip": "Explore the eastern hills on foot, beginning around Higashiyama.",
+          "keywords": [
+            "gion",
+            "higashiyama"
+          ],
+          "imageAlt": "Red pagoda with sweeping tiled roofs in Kyoto",
+          "imagePosition": "50% 54%"
+        }
+      ]
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "cities": [
+        {
+          "id": "sydney",
+          "name": "Sydney",
+          "category": "city",
+          "country": "Australia",
+          "location": "New South Wales",
+          "description": "Sydney Harbour opens up between the Opera House and Harbour Bridge, with ferries linking the waterfront suburbs.",
+          "image": "images/recommendations/sydney.webp",
+          "timeZone": "Australia/Sydney",
+          "travelTip": "Take the ferry from Circular Quay to Manly for views across the harbour.",
+          "keywords": [
+            "opera house",
+            "sydney harbour"
+          ],
+          "imageAlt": "The white sails of Sydney Opera House beside the harbour",
+          "imagePosition": "50% 89%"
+        },
+        {
+          "id": "melbourne",
+          "name": "Melbourne",
+          "category": "city",
+          "country": "Australia",
+          "location": "Victoria",
+          "description": "Laneways, coffee shops and galleries lead from the city centre to the Yarra River.",
+          "image": "images/recommendations/melbourne.webp",
+          "timeZone": "Australia/Melbourne",
+          "travelTip": "Explore the arcades on foot before crossing the river to Southbank.",
+          "keywords": [
+            "yarra river",
+            "laneways"
+          ],
+          "imageAlt": "Melbourne city skyline behind the Royal Exhibition Building",
+          "imagePosition": "50% 47%"
+        }
+      ]
+    }
+  ]
+}
