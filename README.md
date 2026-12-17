@@ -15,7 +15,23 @@ An interactive travel discovery experience bringing Sri Lanka to life through ci
 
 </div>
 
-[![Aerial view of Sigiriya, Sri Lanka](public/images/sigiriya.webp)](https://prabuddha-b.github.io/visitLanka/)
+<div align="center">
+
+  <a href="docs/screenshots/sigiriya.webp">
+    <img src="docs/screenshots/sigiriya.webp" width="49%" alt="Sigiriya — An island, a thousand stories">
+  </a>
+  <a href="docs/screenshots/ella.webp">
+    <img src="docs/screenshots/ella.webp" width="49%" alt="Ella — Above the clouds">
+  </a>
+  <br>
+  <a href="docs/screenshots/mirissa.webp">
+    <img src="docs/screenshots/mirissa.webp" width="49%" alt="Mirissa — Follow the tide">
+  </a>
+  <a href="docs/screenshots/yala.webp">
+    <img src="docs/screenshots/yala.webp" width="49%" alt="Yala — Wildlife">
+  </a>
+
+</div>
 
 ## Overview
 
