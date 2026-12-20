@@ -17,3 +17,9 @@ Thumbs.db
 /test-results/
 /playwright-report/
 *.tsbuildinfo
+
+# Local design references
+/design-reference.png
+
+# Legacy local maintenance utilities
+/fix-visitlanka.cjs
