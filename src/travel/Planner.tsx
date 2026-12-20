@@ -1,20 +1,13 @@
-import { useState, useRef, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
-import {
-  Plus,
-  ArrowUp,
-  ArrowDown,
-  Trash2,
-  Check,
-  CalendarDays,
-  Search,
-} from 'lucide-react'
+import { Plus, CalendarDays } from 'lucide-react'
 import Logo from '../components/Logo'
 import ThemeToggle from '../components/ThemeToggle'
 import '../styles/main.css'
 import { actions, store, dateAt, type Trip } from './model'
-import { lookup, places, photo } from './places'
+import { Studio } from './Studio'
+import { lookup, photo } from './places'
 import { Sheet, Notice, usePlan } from './Collection'
 import { useStatus } from './storage'
 const send = store.dispatch
@@ -126,10 +119,8 @@ function Planner() {
   const [index, choose] = useState(0),
     [editing, edit] = useState(false),
     [pending, pick] = useState(requested),
-    [query, filter] = useState(''),
-    [all, browse] = useState(false),
     [message, say] = useState('')
-  const library = useRef<HTMLElement>(null)
+
   const day = Math.min(index, (trip?.days.length ?? 1) - 1)
   function dismiss() {
     history.replaceState(null, '', 'planner.html')
@@ -145,8 +136,6 @@ function Planner() {
     say(lookup.get(id)?.name + ' added to Day ' + (to + 1))
     dismiss()
   }
-  const choices =
-    all || !saved.length || query ? places.map((p) => p.id) : saved
   return (
     <>
       <header className="plannerNav">
@@ -155,7 +144,7 @@ function Planner() {
         <ThemeToggle />
       </header>
       <Notice />
-      <main className="vl planner">
+      <main className={trip ? 'vl planner studio' : 'vl planner'}>
         {!trip ? (
           <div className="start">
             <div className="scenic">
@@ -168,236 +157,29 @@ function Planner() {
           </div>
         ) : (
           <>
-            <div className="tripHead">
-              <div>
-                <small>
-                  My journey　 /　 {trip.days.length}{' '}
-                  {trip.days.length === 1 ? 'day' : 'days'}
-                </small>
-                <h1>{trip.name}</h1>
-                <p>
-                  {dateAt(trip.start, 0).toLocaleDateString('en-GB', {
-                    dateStyle: 'medium',
-                  })}{' '}
-                  · {trip.days.flat().length} stops{' '}
-                  {status ? '' : ' · Saved on this device'}
-                </p>
-              </div>
-              <div className="tools">
-                <button className="pill" onClick={() => edit(true)}>
-                  Edit trip
-                </button>
-                <button
-                  className="round"
-                  aria-label="Delete trip"
-                  onClick={() => {
-                    if (
-                      confirm(
-                        'Delete “' + trip.name + '”? Saved places will stay.',
-                      )
-                    ) {
-                      send(actions.erase())
-                      say('')
-                    }
-                  }}
-                >
-                  <Trash2 />
-                </button>
-              </div>
-            </div>
-            <div className="workspace">
-              <aside ref={library} className="library">
-                <small>Destination library</small>
-                <h3>
-                  {all || !saved.length || query
-                    ? 'All places'
-                    : 'Saved places'}
-                </h3>
-                <label className="find">
-                  <Search />
-                  <input
-                    placeholder="Find a place"
-                    aria-label="Find a place"
-                    type="search"
-                    value={query}
-                    onChange={(e) => filter(e.target.value)}
-                  />
-                </label>
-                <button
-                  className="switcher"
-                  disabled={!saved.length}
-                  onClick={() => {
-                    filter('')
-                    browse(!all)
-                  }}
-                >
-                  {saved.length
-                    ? all
-                      ? 'Show saved places'
-                      : 'Browse all destinations'
-                    : 'Choose a destination'}{' '}
-                  →
-                </button>
-                <div className="choices">
-                  {choices
-                    .filter((id) =>
-                      [lookup.get(id)?.name ?? id, lookup.get(id)?.country]
-                        .join(' ')
-                        .toLowerCase()
-                        .includes(query.trim().toLowerCase()),
-                    )
-                    .map((id) => {
-                      const p = lookup.get(id)
-                      const has = trip.days[day].some((x) => x.id === id)
-                      return (
-                        <button
-                          key={id}
-                          disabled={!p || has}
-                          className="choice"
-                          onClick={() => add(id, day)}
-                        >
-                          {p && <img alt="" src={photo(p)} />}
-                          <span>
-                            {p?.name ?? id}
-                            <em>{p?.country ?? 'Unavailable'}</em>
-                          </span>
-                          {has ? <Check /> : <Plus />}
-                        </button>
-                      )
-                    })}
-                </div>
-              </aside>
-              <section className="schedule">
-                <div className="days">
-                  {trip.days.map((_, i) => (
-                    <button
-                      key={i}
-                      className={'pill ' + (day === i ? 'primary' : '')}
-                      aria-pressed={day === i}
-                      onClick={() => {
-                        choose(i)
-                        say('')
-                      }}
-                    >
-                      Day {i + 1}
-                    </button>
-                  ))}
-                </div>
-                <h2>
-                  {dateAt(trip.start, day).toLocaleDateString('en-GB', {
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                  })}
-                </h2>
-                <div role="status">{message}</div>
-                <ol>
-                  {trip.days[day].map(({ id, note }, i, list) => {
-                    const p = lookup.get(id)
-                    function change(opts: {
-                      move?: number
-                      shift?: number
-                      note?: string
-                      remove?: boolean
-                    }) {
-                      if (
-                        opts.move !== undefined &&
-                        trip!.days[opts.move].some((s) => s.id === id)
-                      ) {
-                        say('Already on Day ' + (opts.move + 1))
-                        return
-                      }
-                      send(actions.edit({ day, id, ...opts }))
-                      if (opts.note === undefined)
-                        say(
-                          (p?.name ?? id) +
-                            (opts.remove
-                              ? ' removed'
-                              : opts.move !== undefined
-                                ? ' moved to Day ' + (opts.move + 1)
-                                : ' moved to position ' +
-                                  (i + 1 + (opts.shift ?? 0))),
-                        )
-                    }
-                    return (
-                      <li key={id}>
-                        <b>{i + 1}</b>
-                        {p && <img alt="" src={photo(p)} />}
-                        <div className="stop">
-                          <small>{p?.country ?? 'Unavailable'}</small>
-                          <h3>{p?.name ?? id}</h3>
-                          <input
-                            aria-label={'Note for ' + id}
-                            placeholder="Add a note…"
-                            maxLength={240}
-                            value={note}
-                            onChange={(e) => change({ note: e.target.value })}
-                          />
-                        </div>
-                        <div className="tools">
-                          <button
-                            aria-label={'Move up ' + id}
-                            disabled={!i}
-                            onClick={() => change({ shift: -1 })}
-                          >
-                            <ArrowUp />
-                          </button>
-                          <button
-                            aria-label={'Move down ' + id}
-                            disabled={i === list.length - 1}
-                            onClick={() => change({ shift: 1 })}
-                          >
-                            <ArrowDown />
-                          </button>
-                          {trip.days.length > 1 && (
-                            <select
-                              aria-label={'Move ' + id}
-                              value=""
-                              onChange={(e) =>
-                                change({ move: Number(e.target.value) })
-                              }
-                            >
-                              <option value="" disabled>
-                                Move to
-                              </option>
-                              {trip.days.map(
-                                (_, j) =>
-                                  j !== day && (
-                                    <option key={j} value={j}>
-                                      Day {j + 1}
-                                    </option>
-                                  ),
-                              )}
-                            </select>
-                          )}
-                          <button
-                            aria-label={'Remove ' + id}
-                            onClick={() => change({ remove: true })}
-                          >
-                            <Trash2 />
-                          </button>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ol>
-                {!trip.days[day].length && (
-                  <p>
-                    Where will you go first? Choose a place for Day {day + 1}.
-                  </p>
-                )}
-                <button
-                  className="pill"
-                  onClick={() => {
-                    browse(true)
-                    filter('')
-                    library.current?.querySelector('input')?.focus()
-                  }}
-                >
-                  <Plus /> Add a place
-                </button>
-              </section>
-            </div>
+            <Studio
+              trip={trip}
+              saved={saved}
+              day={day}
+              choose={(i) => {
+                choose(i)
+                say('')
+              }}
+              add={(id) => add(id, day)}
+              message={message}
+              say={say}
+              edit={() => edit(true)}
+              erase={() => {
+                if (
+                  confirm('Delete "' + trip.name + '"? Saved places will stay.')
+                ) {
+                  send(actions.erase())
+                  choose(0)
+                  say('')
+                }
+              }}
+              temporary={!!status}
+            />
             {editing && (
               <Sheet title="Edit trip" close={() => edit(false)}>
                 <Setup

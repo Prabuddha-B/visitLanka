@@ -40,3 +40,58 @@ test('invalid and future records are rejected', () => {
 })
 test('calendar rolls into February', () =>
   expect(dateAt(setup.start, 1).getDate()).toBe(1))
+test('older stops accept optional timing and preserve it across moves', () => {
+  const old = decode(JSON.stringify(first))
+  const timed = reducer(
+    old,
+    a.edit({ day: 0, id: 'ella', arrival: '09:15', minutes: 90 }),
+  )
+  const moved = reducer(timed, a.edit({ day: 0, id: 'ella', move: 1 }))
+  expect(decode(JSON.stringify(moved)).trip?.days[1][0]).toEqual({
+    id: 'ella',
+    note: '',
+    arrival: '09:15',
+    minutes: 90,
+  })
+  expect(
+    JSON.stringify(
+      reducer(moved, a.edit({ day: 1, id: 'ella', minutes: undefined })),
+    ),
+  ).not.toContain('minutes')
+})
+test('invalid timing is rejected on input and restore', () => {
+  for (const fields of [
+    { arrival: '25:00' },
+    { minutes: 0 },
+    { minutes: 1441 },
+    { minutes: 0.5 },
+  ]) {
+    expect(reducer(first, a.edit({ day: 0, id: 'ella', ...fields }))).toBe(
+      first,
+    )
+    expect(() =>
+      decode(
+        JSON.stringify({
+          ...first,
+          trip: {
+            ...first.trip,
+            days: [[{ id: 'ella', note: '', ...fields }]],
+          },
+        }),
+      ),
+    ).toThrow()
+  }
+})
+test('drag across multiple stops preserves order and ignores invalid drops', () => {
+  const three = ['kandy', 'galle'].reduce(
+    (s, id) => reducer(s, a.add({ day: 0, id })),
+    first,
+  )
+  const result = reducer(three, a.edit({ day: 0, id: 'ella', shift: 2 }))
+  expect(result.trip?.days[0].map((s) => s.id)).toEqual([
+    'kandy',
+    'galle',
+    'ella',
+  ])
+  expect(reducer(result, a.edit({ day: 0, id: 'ella', shift: 1 }))).toBe(result)
+})

@@ -3,7 +3,23 @@ import {
   configureStore,
   type PayloadAction,
 } from '@reduxjs/toolkit'
-export type Stop = { id: string; note: string }
+// Optional fields keep existing v1 stops valid without rewriting storage.
+export type Stop = {
+  id: string
+  note: string
+  arrival?: string
+  minutes?: number
+}
+function validTiming(s: Pick<Stop, 'arrival' | 'minutes'>) {
+  return (
+    (s.arrival === undefined ||
+      s.arrival === '' ||
+      (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.arrival) &&
+        typeof s.arrival === 'string')) &&
+    (s.minutes === undefined ||
+      (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440))
+  )
+}
 export type Trip = { name: string; start: string; days: Stop[][] }
 export type Plan = { version: 1; saved: string[]; trip: Trip | null }
 export const empty: Plan = { version: 1, saved: [], trip: null }
@@ -21,7 +37,8 @@ function validDay(day: Stop[]) {
         typeof s.id === 'string' &&
         s.id &&
         typeof s.note === 'string' &&
-        s.note.length <= 240,
+        s.note.length <= 240 &&
+        validTiming(s),
     ) &&
     new Set(day.map((s) => s.id)).size === day.length
   )
@@ -99,6 +116,8 @@ const slice = createSlice({
         id: string
         move?: number
         shift?: number
+        arrival?: string
+        minutes?: number
         note?: string
         remove?: boolean
       }>,
@@ -109,7 +128,11 @@ const slice = createSlice({
       if (i < 0) return
       if (p.remove) list.splice(i, 1)
       else if (p.note !== undefined) list[i].note = p.note.slice(0, 240)
-      else if (p.shift) {
+      else if ('arrival' in p || 'minutes' in p) {
+        if (!validTiming(p)) return
+        if ('arrival' in p) list[i].arrival = p.arrival
+        if ('minutes' in p) list[i].minutes = p.minutes
+      } else if (p.shift) {
         const j = i + p.shift
         if (j >= 0 && j < list.length) list.splice(j, 0, list.splice(i, 1)[0])
       } else if (p.move !== undefined) {

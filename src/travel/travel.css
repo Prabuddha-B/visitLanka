@@ -522,7 +522,7 @@ dialog.sheet {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vl *,
+  .vl *:not(.leaflet-container *),
   .vl-saved {
     transition: none !important;
     transform: none !important;

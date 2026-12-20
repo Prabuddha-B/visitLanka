@@ -1,0 +1,659 @@
+body:has(.studio) {
+  background: var(--page, #f8f5ed)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360'%3E%3Cg fill='none' stroke='%23b99c63' stroke-opacity='.11'%3E%3Cpath id='c' d='M-100 170Q30 280 190 130T620 140'/%3E%3Cuse href='%23c' y='-120'/%3E%3Cuse href='%23c' y='-105'/%3E%3Cuse href='%23c' y='-90'/%3E%3Cuse href='%23c' y='-75'/%3E%3Cuse href='%23c' y='-60'/%3E%3Cuse href='%23c' y='-45'/%3E%3Cuse href='%23c' y='-30'/%3E%3Cuse href='%23c' y='-15'/%3E%3Cuse href='%23c' y='0'/%3E%3Cuse href='%23c' y='15'/%3E%3Cuse href='%23c' y='30'/%3E%3Cuse href='%23c' y='45'/%3E%3Cuse href='%23c' y='60'/%3E%3Cuse href='%23c' y='75'/%3E%3Cuse href='%23c' y='90'/%3E%3Cuse href='%23c' y='105'/%3E%3Cuse href='%23c' y='120'/%3E%3Cuse href='%23c' y='135'/%3E%3Cuse href='%23c' y='150'/%3E%3Cuse href='%23c' y='165'/%3E%3Cuse href='%23c' y='180'/%3E%3Cuse href='%23c' y='195'/%3E%3Cuse href='%23c' y='210'/%3E%3C/g%3E%3C/svg%3E");
+}
+body:has(.studio) .plannerNav {
+  padding: 9px 3%;
+  gap: 18px;
+  font: 700 14px Manrope;
+}
+body:has(.studio) .brand {
+  font-size: 29px;
+}
+body:has(.studio) .brand svg {
+  width: 48px;
+}
+.studio.planner {
+  width: 95%;
+  margin: 18px auto;
+  --gap: clamp(12px, 1.2vw, 24px);
+  --pad: clamp(14px, 1.25vw, 24px);
+  --champagne: #edcd88;
+  --surface: #fffdf8;
+  --ink: #123b31;
+  --sub: #57695e;
+  --action: #a74324;
+  --paper: #f8f5ec;
+  --edgeLine: #87693130;
+  --tint: #af50200f;
+  font-size: 14px;
+}
+[data-theme='dark'] .studio {
+  --surface: #102439;
+  --ink: #f5f6ef;
+  --paper: #0b1b2b;
+  --sub: #aec2cf;
+  --action: #68ead0;
+  --edgeLine: #aecfe329;
+  --tint: #61dcc417;
+}
+.studio button,
+.studio .grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 30px;
+  font-weight: 700;
+}
+.studio button:enabled:hover {
+  color: var(--action);
+  background: var(--tint);
+  box-shadow: none;
+}
+.studio button:focus-visible {
+  outline: 3px solid var(--champagne);
+  outline-offset: -3px;
+}
+.studio .panorama {
+  background:
+    linear-gradient(90deg, #061b20f5, #061b2080 43%, #03101828 70%, #031719b8),
+    url('/images/travel/planner-hero.jpg') center 53% / cover;
+  border-radius: 20px;
+  padding: 18px 2.3vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  gap: 12px;
+}
+.panorama small {
+  color: var(--champagne);
+  letter-spacing: 0.26em;
+}
+.panorama h1 {
+  font-size: clamp(38px, 3.5vw, 68px);
+  margin: 3px 0 9px;
+}
+.panorama > div:last-child,
+.summary,
+.panelHead,
+.views,
+.dayStrip,
+.visitFields label,
+.atlas footer,
+.offline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.summary {
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.summary svg {
+  color: var(--champagne);
+}
+.panorama button,
+.scene .options > button,
+.grip {
+  background: #061a24a6;
+  border: 1px solid #fff6;
+  color: white;
+  backdrop-filter: blur(10px);
+}
+.panorama button:first-child {
+  padding-inline: 17px;
+  white-space: nowrap;
+}
+.studio .panorama button:hover,
+.studio .scene .options > button:hover {
+  background: #14362f;
+  color: white;
+}
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 22fr) minmax(0, 43fr) minmax(0, 35fr);
+  gap: var(--gap);
+  margin-top: var(--gap);
+  height: max(490px, calc(100dvh - clamp(262px, 20vw, 302px)));
+}
+.glass {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--edgeLine);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 32px #0419250b,
+    inset 0 1px #ffffff12;
+  overflow: hidden;
+}
+.panelHead {
+  flex: none;
+  padding: var(--pad) var(--pad) 12px;
+  min-height: 66px;
+}
+.panelHead > svg,
+.panelHead b,
+.browse,
+.visitFields svg,
+.panelHead button {
+  color: var(--action);
+}
+.panelHead h2 {
+  font-size: clamp(26px, 2.1vw, 38px);
+  flex: 1;
+  margin: 0;
+}
+.panelHead b {
+  background: var(--tint);
+  border-radius: 24px;
+  padding: 3px 9px;
+}
+.panelHead time,
+.atlas footer,
+.offline,
+.destination em {
+  color: var(--sub);
+  font: 600 12px Manrope;
+}
+.studio .find {
+  flex: none;
+  margin: 0 var(--pad) 10px;
+  padding: 0 12px;
+  gap: 6px;
+  border: 1px solid var(--edgeLine);
+  background: var(--paper);
+  border-radius: 13px;
+  color: var(--sub);
+}
+.studio .find input,
+.studio .visitFields input {
+  background: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  font-size: 14px;
+  height: 42px;
+}
+.find:focus-within,
+.visitFields label:focus-within {
+  outline: 2px solid var(--action);
+}
+.studio :is(.find, .visitFields) input:focus {
+  outline: none;
+}
+.shelf,
+.timeline,
+.dayStrip {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edgeLine) transparent;
+}
+.shelf {
+  padding: 0 9px 10px;
+}
+.studio .destination {
+  border-radius: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 9px;
+  gap: 11px;
+  line-height: 1.25;
+}
+.destination img {
+  width: clamp(48px, 4vw, 76px);
+  height: clamp(54px, 4.5vw, 84px);
+  object-fit: cover;
+  border-radius: 11px;
+}
+.destination span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.destination em {
+  margin-top: 5px;
+  display: block;
+}
+.studio .destination svg,
+.suggestions button svg {
+  background: var(--tint);
+  color: var(--action);
+  border-radius: 50%;
+  padding: 6px;
+  width: 30px;
+  height: 30px;
+}
+.studio .destination[data-added='true'] {
+  opacity: 1;
+  background: var(--tint);
+  color: var(--action);
+}
+.studio .browse {
+  margin-top: auto;
+  min-height: 52px;
+  border-radius: 0;
+  border-top: 1px solid var(--edgeLine);
+}
+.views {
+  display: none;
+}
+.dayStrip {
+  flex: none;
+  margin: 0 var(--pad) 10px;
+  padding-bottom: 4px;
+}
+.dayStrip button,
+.views button {
+  flex: none;
+  border: 1px solid var(--edgeLine);
+  padding-inline: 18px;
+  font-size: 13px;
+}
+.studio :is(.dayStrip, .views) [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+[data-theme='dark'] .studio :is(.dayStrip, .views) [aria-pressed='true'] {
+  background: var(--action);
+}
+.timeline {
+  padding: 4px var(--pad) 16px;
+  flex: 1;
+}
+.timeline li[data-stop] {
+  position: relative;
+  padding: 0 0 18px 40px;
+}
+.timeline li[data-stop]:before {
+  content: '';
+  position: absolute;
+  inset: 20px auto -20px 14px;
+  border-left: 1px dashed #bd974e;
+}
+.timeline li[data-stop]:nth-last-child(2):before {
+  bottom: 20px;
+}
+.number {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  background: var(--champagne);
+  color: #182c2c;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #79562524;
+}
+.visit {
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--edgeLine);
+}
+.selected .visit,
+.over .visit {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+.scene,
+.suggestions button {
+  position: relative;
+  isolation: isolate;
+  background: #102c36;
+  color: white;
+}
+.scene {
+  height: clamp(146px, 11.8vw, 220px);
+  border-radius: 15px 15px 0 0;
+}
+.scene img,
+.suggestions img,
+.scene:before,
+.suggestions button:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  border-radius: inherit;
+}
+.scene:before,
+.suggestions button:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(transparent 12%, #00111ac7 100%);
+}
+.studio .selectVisit,
+.studio .selectVisit:hover {
+  width: 100%;
+  height: 100%;
+  align-items: start;
+  flex-direction: column;
+  justify-content: end;
+  padding: 15px 18px;
+  gap: 5px;
+  text-align: left;
+  font: 600 clamp(28px, 2.3vw, 44px)/1 var(--editorial);
+  background: none;
+  color: white;
+  transform: none;
+  border-radius: inherit;
+  text-shadow: 0 1px 5px #001017;
+}
+.selectVisit span {
+  font: 700 10px Manrope;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #ffe4ac;
+}
+.grip,
+.options {
+  position: absolute;
+  top: 9px;
+}
+.grip {
+  left: 10px;
+  cursor: grab;
+}
+.options {
+  right: 10px;
+}
+.options:has(.actionList),
+.scene:has(.actionList) {
+  z-index: 4;
+}
+.actionList {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  padding: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px #0003;
+  width: 158px;
+}
+.actionList button {
+  width: 100%;
+  justify-content: start;
+  padding-inline: 10px;
+}
+.studio .actionList select {
+  padding: 9px;
+  font-size: 14px;
+  margin: 0;
+}
+.visitFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 6px 14px 4px;
+  column-gap: 12px;
+}
+.visitFields label {
+  font-size: 12px;
+  color: var(--sub);
+  gap: 6px;
+  white-space: nowrap;
+}
+.visitFields label:last-child {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--edgeLine);
+}
+.studio .visitFields svg {
+  width: 15px;
+}
+.studio .visitFields input {
+  height: 38px;
+  min-width: 0;
+  font-size: 13px;
+}
+.studio .addPlace {
+  width: 100%;
+  color: var(--action);
+  border: 1px dashed var(--edgeLine);
+  min-height: 48px;
+}
+.suggestions {
+  text-align: center;
+  padding: 4px 0 10px;
+}
+.suggestions p {
+  margin: 6px 0 16px;
+}
+.studio .suggestions button,
+.studio .suggestions button:hover {
+  width: 100%;
+  height: clamp(80px, 12vh, 148px);
+  margin-bottom: 10px;
+  justify-content: space-between;
+  padding: 16px;
+  font: 600 28px var(--editorial);
+  border-radius: 14px;
+  color: white;
+  text-shadow: 0 1px 6px #000;
+}
+.suggestions button:before {
+  background: linear-gradient(90deg, #051925cb, transparent);
+}
+.suggestions button svg {
+  background: var(--surface);
+}
+.atlas .panelHead {
+  gap: 5px;
+}
+.cartography {
+  flex: 1;
+  min-height: 0;
+  z-index: 0;
+  background: #c6dcd7;
+}
+.studio .cartography svg {
+  width: revert;
+  height: revert;
+}
+[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(168deg) brightness(1.18) contrast(0.84)
+    saturate(0.72);
+}
+[data-theme='dark'] .leaflet-overlay-pane path {
+  stroke: #f6d68e;
+}
+.cartography .pin {
+  display: grid;
+  place-items: center;
+  background: #133f38;
+  color: white;
+  border: 2px solid #ffdc90;
+  border-radius: 50%;
+  box-shadow: 0 2px 9px #00182177;
+  font: 700 15px Manrope;
+}
+.cartography .pin.active {
+  background: #ae4421;
+  outline: 5px solid #efad5366;
+  scale: 1.14;
+}
+.atlas footer,
+.offline {
+  padding: 12px var(--pad);
+  justify-content: center;
+}
+.offline button {
+  text-decoration: underline;
+}
+.atlas.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  border-radius: 0;
+  background: var(--surface);
+}
+html:has(.expanded.atlas) {
+  overflow: hidden;
+}
+@media (max-width: 1100px) {
+  .studioGrid {
+    grid-template-columns: minmax(240px, 32fr) minmax(0, 68fr);
+    height: max(520px, calc(100dvh - 320px));
+  }
+  .views {
+    display: flex;
+    margin-top: 14px;
+    justify-content: center;
+  }
+  .views button:first-child {
+    display: none;
+  }
+  .studioGrid:not([data-tab='Map']) .atlas:not(.expanded),
+  .studioGrid[data-tab='Map'] .itinerary {
+    display: none;
+  }
+  .summary span {
+    display: none;
+  }
+}
+@media (max-width: 719px) {
+  .studio.planner {
+    width: 94%;
+    margin-top: 12px;
+  }
+  body:has(.studio) .plannerNav {
+    gap: 8px;
+  }
+  body:has(.studio) .brand {
+    font-size: 23px;
+  }
+  body:has(.studio) .brand svg {
+    width: 33px;
+  }
+  .studio .panorama {
+    padding: 14px;
+    position: relative;
+    display: block;
+  }
+  .panorama h1 {
+    margin: 14px 0 8px;
+    font-size: 34px;
+  }
+  .panorama > div:last-child {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .panorama button:first-child {
+    padding-inline: 10px;
+  }
+  .summary {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .studioGrid {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .views {
+    gap: 4px;
+  }
+  .views button,
+  .views button:first-child {
+    display: flex;
+    flex: 1;
+    padding-inline: 5px;
+    gap: 5px;
+    min-height: 44px;
+  }
+  .studioGrid:not([data-tab='Places']) .places,
+  .studioGrid[data-tab='Places'] .itinerary {
+    display: none;
+  }
+  .glass:not(.expanded) {
+    max-height: max(485px, calc(100dvh - 295px));
+  }
+  .atlas:not(.expanded) {
+    height: max(485px, calc(100dvh - 295px));
+  }
+  .timeline li[data-stop] {
+    padding-left: 0;
+  }
+  .timeline li[data-stop]:before,
+  .grip {
+    display: none !important;
+  }
+  .number {
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+  }
+  .visitFields {
+    padding-inline: 9px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0 4px;
+  }
+  .visitFields label {
+    font-size: 11px;
+  }
+  .visitFields label:not(:last-child) svg {
+    display: none;
+  }
+  .studio .visitFields input {
+    height: 44px;
+  }
+  .studio .selectVisit {
+    font-size: 25px;
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio .timeline,
+  .timeline li[data-stop],
+  .actionList {
+    animation: arrive 0.22s ease-out;
+  }
+  .studio button {
+    transition:
+      color 0.16s,
+      background 0.2s,
+      transform 0.18s;
+  }
+}
+
+.studio .visitFields label {
+  min-width: 0;
+}
+.studio .visitFields input[type='number'] {
+  min-width: 42px;
+}
+@media (max-width: 719px) {
+  .studio .visitFields label:not(:last-child) {
+    display: block;
+    padding-top: 7px;
+  }
+  .studio .visitFields label:not(:last-child) input {
+    font-size: 16px;
+    height: 40px;
+  }
+  .studio .find input,
+  .studio .visitFields label:last-child input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visit {
+    transition: box-shadow 0.22s;
+  }
+  .selected .visit {
+    box-shadow: 0 5px 16px var(--edgeLine);
+  }
+}
