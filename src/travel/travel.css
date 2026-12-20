@@ -1,0 +1,622 @@
+.vl,
+.vl-saved {
+  --action: var(--accent, #ad431e);
+  --ink: var(--primary, #102d26);
+  --paper: var(--page, #f8f6ef);
+  --surface: var(--card, #fffefa);
+  --edgeLine: color-mix(in srgb, var(--ink) 17%, transparent);
+  --sub: var(--secondary, #52655f);
+}
+.vl {
+  color: var(--ink);
+  font:
+    500 16px/1.55 Manrope,
+    sans-serif;
+}
+.vl :is(h1, h2, h3) {
+  font: 600 clamp(36px, 4vw, 58px)/1.03 var(--editorial);
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.vl h1 {
+  font-size: clamp(48px, 6vw, 88px);
+}
+.vl h3,
+.vl strong {
+  font: 600 30px/1.06 var(--editorial);
+  display: block;
+  margin: 5px 0;
+}
+.vl small {
+  font: 700 11px Manrope;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.vl p {
+  color: var(--sub);
+  margin: 12px 0 22px;
+}
+.vl svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.vl :is(.round, .pill) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50px;
+  min-height: 44px;
+  min-width: 44px;
+  font: 700 14px Manrope;
+  transition:
+    background 0.16s,
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+.vl :is(.round, .pill) {
+  border: 1px solid var(--edgeLine);
+  background: var(--surface);
+}
+.vl .pill {
+  padding: 12px 20px;
+}
+.vl .primary {
+  background: var(--accent, #af421e);
+  color: #fff;
+  border-color: transparent;
+  text-shadow: none;
+}
+[data-theme='dark'] .vl .primary {
+  color: #081321;
+}
+.vl :is(button:enabled, a):hover {
+  box-shadow: var(--glow, 0 6px 18px #11261515);
+  transform: translateY(-2px);
+}
+.vl button:disabled {
+  opacity: 0.48;
+}
+.vl .savedRow .round,
+.vl .pill[aria-pressed='true']:not(.primary) {
+  color: var(--action);
+}
+.vl-warning {
+  position: fixed;
+  inset: auto 4% 12px;
+  z-index: 55;
+  background: #772f19;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 18px;
+}
+.vl-warning button {
+  text-decoration: underline;
+}
+.card-photo {
+  position: relative;
+}
+.cardTools {
+  position: absolute;
+  inset: 0;
+}
+.cardTools .inspect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  padding: 18px;
+  gap: 6px;
+  color: white;
+  background: linear-gradient(transparent 60%, #031817b3);
+  font-weight: 700;
+  font-size: 14px;
+}
+.cardTools .inspect:focus-visible {
+  outline-offset: -5px;
+}
+.cardTools .round,
+.vl .close,
+.vl .back {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  background: #081d25df;
+  color: white;
+  border: 1px solid #ffffff66;
+  z-index: 2;
+}
+.cardTools .round[aria-pressed='true'] {
+  color: #ffd687;
+}
+.vl .back {
+  left: 16px;
+  right: auto;
+  border-radius: 50px;
+  padding: 10px;
+}
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+dialog.sheet {
+  margin: 0 0 0 auto;
+  inset: 0;
+  width: min(100%, 510px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--paper);
+  border: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.sheet::backdrop {
+  background: #031421aa;
+  backdrop-filter: blur(4px);
+}
+.sheet section {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.vl .cover {
+  height: 40dvh;
+  width: 100%;
+  object-fit: cover;
+}
+.vl .pad {
+  padding: 55px clamp(22px, 3vw, 42px) 30px;
+}
+.vl .cover + .pad {
+  padding-top: 26px;
+}
+.tip {
+  border-top: 1px solid var(--edgeLine);
+  padding-top: 20px;
+}
+.dock,
+.savedRow,
+.savedRow > button:first-child,
+.choice,
+.plannerNav,
+.find,
+.fields {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vl .dock {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  padding: 20px;
+  background: var(--paper);
+  border-top: 1px solid var(--edgeLine);
+}
+.dock .primary {
+  flex: 1;
+}
+.vl .savedRow,
+.vl .choice {
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid var(--edgeLine);
+  width: 100%;
+  text-align: left;
+}
+.vl .savedRow button {
+  text-align: left;
+}
+.savedRow img,
+.choice img {
+  width: 70px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.plannerNav {
+  background: var(--jungle);
+  color: white;
+  justify-content: space-between;
+  padding: 20px 5%;
+}
+.plannerNav a:nth-child(2) {
+  margin-left: auto;
+}
+.planner {
+  width: min(90%, 1390px);
+  margin: 5vh auto 80px;
+}
+.start {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+}
+.start {
+  border: 1px solid var(--edgeLine);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 12px 38px #051f2910;
+}
+.start {
+  max-width: 1020px;
+  margin: 8vh auto;
+  overflow: hidden;
+  align-items: center;
+}
+.start img {
+  height: 100%;
+  max-height: 600px;
+  width: 100%;
+  object-fit: cover;
+}
+.vl form label {
+  display: block;
+  min-width: 0;
+  margin: 20px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+.vl .fields {
+  flex-wrap: wrap;
+}
+.fields label {
+  flex: 1 1 145px;
+}
+.vl :is(input, select) {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--edgeLine);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--paper);
+  font: 500 16px Manrope;
+  color: var(--ink);
+  margin-top: 6px;
+  min-width: 0;
+}
+.find {
+  margin: 14px 0;
+}
+.vl .find input {
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .start {
+    display: flex;
+    flex-direction: column;
+  }
+  .start img {
+    height: 20vh;
+  }
+  .start form {
+    width: 100%;
+  }
+  .plannerNav .brand {
+    font-size: 25px;
+  }
+  .plannerNav .brand svg {
+    width: 42px;
+  }
+  .plannerNav {
+    padding: 15px 3%;
+    gap: 6px;
+  }
+  .vl .fields label {
+    margin: 5px 0 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: slideIn 0.24s ease-out;
+  }
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl *:not(.leaflet-container *),
+  .vl-saved {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.vl .savedRow img {
+  flex: none;
+}
+.vl .savedRow button:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#results .recommendation:is(:hover, :focus-within) {
+  box-shadow: 0 15px 36px #80401424;
+}
+[data-theme='dark'] #results .recommendation:is(:hover, :focus-within) {
+  box-shadow: 0 8px 32px #2de2c52e;
+}
+.recommendation h3 button {
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.recommendation h3 button:hover {
+  color: var(--accent);
+}
+.cardTools .inspect {
+  background: linear-gradient(transparent 50%, #041719ed);
+  text-shadow: 0 1px 4px #000;
+  font-size: 15px;
+  line-height: 18px;
+}
+.vl.cardTools .inspect:hover {
+  transform: none;
+}
+.vl :is(button, a):focus-visible,
+.vl-saved:focus-visible,
+.recommendation h3 button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+dialog.sheet {
+  overflow: hidden;
+}
+.sheet section,
+.sheetPage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-padding-block: 76px 110px;
+}
+.sheetPage {
+  flex: none;
+}
+.sheet section > *,
+.sheetPage > * {
+  flex-shrink: 0;
+}
+.sheet .close,
+.sheet .back {
+  top: max(16px, env(safe-area-inset-top));
+  min-height: 44px;
+  box-shadow: 0 3px 12px #00172030;
+}
+.sheet .pad {
+  padding-top: calc(68px + env(safe-area-inset-top));
+}
+.sheet .cover {
+  height: clamp(220px, 39dvh, 440px);
+  border-radius: 0 0 26px 26px;
+}
+.sheet .cover + .pad {
+  padding-top: 30px;
+  line-height: 1.78;
+}
+.sheet .cover + .pad h2 {
+  font-size: clamp(44px, 6vw, 62px);
+  margin-bottom: 18px;
+}
+.sheet .cover + .pad .flex {
+  font-size: 14px;
+  color: var(--sub);
+  margin-bottom: 22px;
+}
+.sheet .tip {
+  border-left: 3px solid var(--gold);
+  border-top: none;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: 0 14px 14px 0;
+}
+.sheet .tip p {
+  margin: 6px 0;
+}
+.sheet .dock {
+  padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+  flex-wrap: wrap;
+  box-shadow: 0 -8px 22px #071f2410;
+}
+.sheetPage .dock:has(button + .primary) {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sheet .savedRow button:first-child {
+  flex: 1;
+  border-radius: 16px;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.sheet .savedRow strong {
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 30px);
+}
+.sheet .savedRow img {
+  width: clamp(74px, 20vw, 102px);
+  height: 96px;
+  border-radius: 16px;
+}
+.sheet .savedRow button:first-child:hover {
+  background: var(--surface);
+}
+.emptySaved {
+  text-align: center;
+  margin: 10dvh auto 0;
+  max-width: 260px;
+}
+.emptySaved svg {
+  margin: 0 auto 20px;
+  color: var(--action);
+  width: 70px;
+  height: 70px;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+.planner .start {
+  margin: clamp(22px, 5vh, 64px) auto;
+  grid-template-columns: 46% 1fr;
+}
+.scenic {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+}
+.scenic img {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  object-position: 50% 52%;
+}
+.scenic:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #f6cf821a, transparent 50%, #00292c55);
+}
+.start .pad {
+  padding: clamp(26px, 4vw, 56px);
+}
+.vl form .fields label {
+  margin: 0;
+}
+.vl form .fields {
+  margin-bottom: 24px;
+  gap: 18px;
+}
+.vl form .primary {
+  width: 100%;
+  min-height: 52px;
+}
+.vl form :is(input, select) {
+  min-height: 50px;
+  margin-top: 9px;
+}
+.vl form :is(input, select):focus {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--action) 12%, transparent);
+}
+.vl form [aria-invalid] {
+  border-color: var(--action);
+}
+.vl form [role='alert'] {
+  color: var(--action);
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 1023px) {
+  .scenic,
+  .scenic img {
+    height: clamp(150px, 25svh, 300px);
+  }
+  .planner .start {
+    max-width: 640px;
+  }
+  .start .pad {
+    padding: 24px;
+  }
+  .planner:has(.start) {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vl.sheet.leaving {
+    animation: slideIn 0.21s ease-in reverse forwards;
+  }
+  .sheet[open]::backdrop {
+    animation: vlFade 0.23s;
+  }
+  .sheet.leaving::backdrop {
+    animation: vlFade 0.2s reverse forwards;
+  }
+  .sheetPage,
+  .start {
+    animation: arrive 0.32s ease-out;
+  }
+  .scenic img {
+    animation: vlZoom 0.85s ease-out;
+  }
+  .vl-saved svg,
+  .vl-saved b,
+  .vl [aria-pressed='true'] .lucide-heart {
+    animation: vlPop 0.34s ease-out;
+  }
+  .vl .lucide-heart,
+  .vl-saved svg {
+    transition: fill-opacity 0.22s;
+    fill: currentColor;
+  }
+  .vl [aria-pressed='false'] .lucide-heart,
+  .vl-saved svg[fill='none'] {
+    fill-opacity: 0;
+  }
+  .savedRow.removing {
+    animation: vlRemove 0.2s ease-in forwards;
+  }
+  .vl form :is(input, select),
+  #results .recommendation {
+    transition:
+      box-shadow 0.28s,
+      border-color 0.2s;
+  }
+  @keyframes vlRemove {
+    to {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  @keyframes vlFade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes vlZoom {
+    from {
+      transform: scale(1.045);
+    }
+  }
+  @keyframes vlPop {
+    40% {
+      transform: scale(1.22);
+    }
+  }
+}
+
+.newTrip h1 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+@media (max-width: 365px) {
+  .plannerNav .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .plannerNav .brand svg {
+    width: 30px;
+  }
+  .plannerNav a:nth-child(2) {
+    font-size: 14px;
+  }
+}
+:root:not([data-theme='dark'])
+  :is(.vl, .explorerUI, .filterSheet)
+  :is(button, a, select):focus-visible,
+:root:not([data-theme='dark'])
+  :is(.recommendation h3 button, .closeExplore):focus-visible {
+  outline-color: #a33c1b;
+  box-shadow: 0 0 0 2px white;
+}

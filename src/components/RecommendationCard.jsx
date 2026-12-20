@@ -1,3 +1,4 @@
+import {CardTools} from '../travel/Collection'
 import { createContext, useContext, useMemo, useState } from 'react'
 
 export const TimeContext = createContext(null)
@@ -21,6 +22,7 @@ function LocalTime({ timeZone }) {
 }
 
 export default function RecommendationCard({ place }) {
+  const [open, setOpen] = useState(false)
   const [failed, setFailed] = useState(false)
 
   return (
@@ -29,13 +31,14 @@ export default function RecommendationCard({ place }) {
         {place.image && !failed ? (
           <img src={import.meta.env.BASE_URL + place.image} alt={place.imageAlt}
             style={{ objectPosition: place.imagePosition }}
-            loading="lazy" onError={() => setFailed(true)} />
+            loading="lazy" decoding="async" onError={() => setFailed(true)} />
         ) : (
           <div className="photo-placeholder" aria-hidden="true">
             <span>{place.category}</span>
             Photo coming soon
           </div>
         )}
+        <CardTools place={place} open={open} set={setOpen} />
       </div>
       <div className="card-copy">
         <div className="place-info">
@@ -51,7 +54,7 @@ export default function RecommendationCard({ place }) {
           </span>
           <LocalTime timeZone={place.timeZone} />
         </div>
-        <h3>{place.name}</h3>
+        <h3><button onClick={() => setOpen(true)}>{place.name}</button></h3>
         <p>{place.description}</p>
         <p className="travel-tip"><strong>Travel tip</strong> {place.travelTip}</p>
       </div>
