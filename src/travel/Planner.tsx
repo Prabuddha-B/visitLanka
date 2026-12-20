@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
 import { Plus, CalendarDays } from 'lucide-react'
@@ -6,6 +6,7 @@ import Logo from '../components/Logo'
 import ThemeToggle from '../components/ThemeToggle'
 import '../styles/main.css'
 import { actions, store, dateAt, type Trip } from './model'
+import { ExportTools } from './ExportTools'
 import { Studio } from './Studio'
 import { lookup, photo } from './places'
 import { Sheet, Notice, usePlan } from './Collection'
@@ -121,6 +122,22 @@ function Planner() {
     [pending, pick] = useState(requested),
     [message, say] = useState('')
 
+  const [imported, setImported] = useState('')
+  useEffect(() => {
+    if (!imported) return
+    const timer = setTimeout(() => setImported(''), 5500)
+    return () => clearTimeout(timer)
+  }, [imported])
+  const exports = (
+    <ExportTools
+      trip={trip}
+      onImport={(name) => {
+        choose(0)
+        say('')
+        setImported(name)
+      }}
+    />
+  )
   const day = Math.min(index, (trip?.days.length ?? 1) - 1)
   function dismiss() {
     history.replaceState(null, '', 'planner.html')
@@ -144,6 +161,17 @@ function Planner() {
         <ThemeToggle />
       </header>
       <Notice />
+      {imported && (
+        <div className="tripToast" role="status">
+          Imported {imported}
+          <button
+            onClick={() => setImported('')}
+            aria-label="Dismiss notification"
+          >
+            &times;
+          </button>
+        </div>
+      )}
       <main className={trip ? 'vl planner studio' : 'vl planner'}>
         {!trip ? (
           <div className="start">
@@ -153,11 +181,15 @@ function Planner() {
                 alt="Winding road through the hills"
               />
             </div>
-            <Setup trip={null} done={() => choose(0)} />
+            <div className="newTrip">
+              <Setup trip={null} done={() => choose(0)} />
+              {exports}
+            </div>
           </div>
         ) : (
           <>
             <Studio
+              exports={exports}
               trip={trip}
               saved={saved}
               day={day}

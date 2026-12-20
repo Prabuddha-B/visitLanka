@@ -1,4 +1,4 @@
-import { store, actions, empty, decode } from './model'
+import { store, actions, empty, decode, type Trip } from './model'
 import { useSyncExternalStore } from 'react'
 const key = 'visitlanka:planner:v1'
 let status = '',
@@ -66,4 +66,25 @@ export function reset() {
   } catch {
     notify('temporary')
   }
+}
+
+// Commit to storage first so a failed import cannot replace the active trip.
+export function importTrip(trip: Trip) {
+  if (status === 'invalid')
+    throw Error('Resolve unreadable saved data before importing.')
+  const next = { ...store.getState(), trip }
+  try {
+    localStorage.setItem(key, JSON.stringify(next))
+  } catch {
+    throw Error(
+      'Could not save this trip on this device. Your trip was not changed.',
+    )
+  }
+  restoring = true
+  try {
+    store.dispatch(actions.restore(next))
+  } finally {
+    restoring = false
+  }
+  if (status) notify('')
 }

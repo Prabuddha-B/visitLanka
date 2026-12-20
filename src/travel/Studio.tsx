@@ -1,5 +1,5 @@
 import { StopWeather, WeatherCredit } from './Weather'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import {
   Plus,
   Check,
@@ -35,6 +35,7 @@ type Props = {
   edit: () => void
   erase: () => void
   temporary: boolean
+  exports: ReactNode
 }
 const tabs = ['Places', 'Itinerary', 'Map'] as const
 const icons = [Heart, Route, Map]
@@ -323,6 +324,7 @@ export function Studio({
   edit,
   erase,
   temporary,
+  exports,
 }: Props) {
   const [tab, setTab] = useState<Tab>('Itinerary'),
     [selected, select] = useState('')
@@ -373,10 +375,11 @@ export function Studio({
           </div>
         </div>
         <div>
-          <button onClick={edit}>
+          <button aria-label="Edit trip" onClick={edit}>
             <Pencil />
-            Edit trip
+            <span>Edit trip</span>
           </button>
+          {exports}
           <button aria-label="Delete trip" onClick={erase}>
             <Trash2 />
           </button>
