@@ -3,9 +3,9 @@ import ThemeToggle from './ThemeToggle'
 import { gsap } from 'gsap'
 import { useLayoutEffect, useRef, useState } from 'react'
 import Logo from './Logo'
-import SearchBar from './SearchBar'
+import SearchBar from '../travel/SearchBar'
 
-export default function Navbar({ about = false, contact = false, inputRef, onSearch, onClear }) {
+export default function Navbar({ about = false, contact = false, inputRef, onSearch, onClear, query, revision }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
 
@@ -54,11 +54,13 @@ export default function Navbar({ about = false, contact = false, inputRef, onSea
         <div data-lenis-prevent="" id="navigation" className={open ? 'is-open' : ''}>
           <div className="links flex items-center justify-between">
             <a href="index.html" aria-current={about || contact ? undefined : 'page'}>Home</a>
+            {onSearch && <button className="openExplorer" aria-controls="recommendations"
+              onClick={event => { setOpen(false); onSearch(null, open ? toggle.current : event.currentTarget) }}>Explore</button>}
             <a href="about.html" aria-current={about ? 'page' : undefined}>About Us</a>
             <a href="contact.html" aria-current={contact ? 'page' : undefined}>Contact Us</a>
             {onSearch && <a className="goPlan" href="planner.html">Plan trip ↗</a>}
           </div>
-          {onSearch && <SearchBar inputRef={inputRef} onSearch={query => { setOpen(false); onSearch(query) }} onClear={() => {
+          {onSearch && <SearchBar key={revision + ":" + query} query={query} inputRef={inputRef} onSearch={query => { setOpen(false); onSearch(query) }} onClear={() => {
             if (open) {
               setOpen(false)
               toggle.current.focus()
@@ -66,10 +68,7 @@ export default function Navbar({ about = false, contact = false, inputRef, onSea
             onClear()
           }} />}
         </div>
-        {onSearch && <Saved explore={() => {
-          inputRef.current.value = 'countries'
-          onSearch('countries')
-        }} />}
+        {onSearch && <Saved explore={() => onSearch(null)} />}
         <ThemeToggle />
       </nav>
     </header>

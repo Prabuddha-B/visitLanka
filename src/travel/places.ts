@@ -1,13 +1,18 @@
 declare const __CATALOGUE__: {
   beaches: Place[]
   temples: Place[]
-  countries: { cities: Place[] }[]
+  countries: { name: string; cities: Place[] }[]
 }
-const raw = __CATALOGUE__
+export const raw = __CATALOGUE__
 export type Place = {
   id: string
   name: string
   country: string
+  category: string
+  location: string
+  keywords: string[]
+  imageAlt: string
+  imagePosition: string
   description: string
   travelTip: string
   image: string
@@ -17,10 +22,13 @@ function valid(p: unknown): p is Place {
   return (
     !!p &&
     typeof p === 'object' &&
+    Array.isArray(Reflect.get(p, 'keywords')) &&
     [
       'id',
       'name',
       'country',
+      'location',
+      'category',
       'description',
       'travelTip',
       'image',
