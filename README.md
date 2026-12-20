@@ -124,6 +124,20 @@ An interactive photographic journal celebrating the island's culture, landscapes
 
 ---
 
+## Documentation
+
+Explore the implementation, engineering decisions and project history.
+
+| Document | Description |
+|---|---|
+| [Technical Architecture](docs/architecture.md) | System design, state management, API integration and architectural decisions |
+| [Changelog](CHANGELOG.md) | Version history, feature additions and performance improvements |
+| [Test Suite](src/travel/) | Automated application logic and regression tests |
+| [CI/CD Workflow](.github/workflows/pages.yaml) | Automated validation and deployment pipeline |
+| [Releases](https://github.com/Prabuddha-B/visitLanka/releases) | Official versioned releases |
+
+---
+
 ##  Application Architecture
 
 ```mermaid
