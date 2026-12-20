@@ -6,8 +6,12 @@ function subscribe(update) {
   return () => window.removeEventListener('themechange', update)
 }
 
+export function useDarkTheme() {
+  return useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme === 'dark')
+}
+
 export default function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme === 'dark')
+  const dark = useDarkTheme()
   return (
     <button className="theme-toggle" type="button" aria-label="Dark mode" aria-pressed={dark}>
       <span className="sky" aria-hidden="true">
