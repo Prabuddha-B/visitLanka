@@ -95,3 +95,25 @@ test('drag across multiple stops preserves order and ignores invalid drops', () 
   ])
   expect(reducer(result, a.edit({ day: 0, id: 'ella', shift: 1 }))).toBe(result)
 })
+test('storage rejects impossible or non-string dates instead of silently rolling into March', () => {
+  for (const start of [
+    '2027-02-29',
+    '2026-04-31',
+    '0000-01-01',
+    ['2027-01-31'],
+  ]) {
+    expect(() =>
+      decode(JSON.stringify({ ...first, trip: { ...first.trip, start } })),
+    ).toThrow()
+  }
+  expect(decode(null)).toEqual(empty)
+})
+test('setup cannot create a trip that violates storage constraints', () => {
+  for (const change of [
+    { name: 'a'.repeat(61) },
+    { count: 1.5 },
+    { start: '2027-02-29' },
+  ]) {
+    expect(reducer(first, a.setup({ ...setup, ...change }))).toBe(first)
+  }
+})

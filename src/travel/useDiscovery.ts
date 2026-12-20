@@ -11,7 +11,7 @@ const current = () => readDiscovery(new URLSearchParams(location.search))
 export function useDiscovery() {
   const [state, set] = useState(current)
   const [revision, refresh] = useState(0)
-  const input = useRef<HTMLInputElement>(null)
+  const searchButton = useRef<HTMLButtonElement>(null)
   const returnTo = useRef<number | null>(state ? 0 : null)
   const trigger = useRef<HTMLElement | null>(null)
   const saved = usePlan((s) => (state?.saved ? s.saved : null))
@@ -21,11 +21,9 @@ export function useDiscovery() {
   )
   useLayoutEffect(() => {
     if (state || !revision) return
-    const target = [
-      trigger.current,
-      input.current,
-      document.querySelector<HTMLElement>('.menu-toggle'),
-    ].find((el) => el?.getClientRects().length)
+    const target = [trigger.current, searchButton.current].find(
+      (el) => el?.getClientRects().length,
+    )
     target?.focus({ preventScroll: true })
     trigger.current = null
   }, [revision, state])
@@ -61,7 +59,7 @@ export function useDiscovery() {
     state,
     revision,
     results,
-    input,
+    searchButton,
     submit,
     clear,
     returnTo,

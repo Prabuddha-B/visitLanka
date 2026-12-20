@@ -7,18 +7,18 @@ import { useDiscovery } from './travel/useDiscovery'
 
 export default function App() {
   const explorer = useDiscovery()
-  const { state, submit, clear, input, revision } = explorer
+  const { state, submit, clear, searchButton } = explorer
   return (
     <>
       <a href="#intro" className="skip-link">
         Skip to introduction
       </a>
       <Navbar
-        inputRef={input}
+        searchButton={searchButton}
         onSearch={submit}
         onClear={clear}
         query={state?.query ?? ''}
-        revision={revision}
+        exploring={!!state}
       />
       <main>
         <IslandJourney />

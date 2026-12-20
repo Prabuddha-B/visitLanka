@@ -28,6 +28,16 @@ export function dateAt(start: string, index: number) {
   date.setDate(date.getDate() + index)
   return date
 }
+export function validStart(value: unknown): value is string {
+  if (
+    typeof value !== 'string' ||
+    !/^\d{4}-\d\d-\d\d$/.test(value) ||
+    value.startsWith('0000')
+  )
+    return false
+  const date = new Date(value + 'T00:00:00Z')
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value
+}
 function validDay(day: Stop[]) {
   return (
     Array.isArray(day) &&
@@ -60,8 +70,7 @@ export function decode(raw: string | null): Plan {
       typeof t.name !== 'string' ||
       !t.name.trim() ||
       t.name.length > 60 ||
-      !/^\d{4}-\d\d-\d\d$/.test(t.start) ||
-      !Number.isFinite(+dateAt(t.start, 0)) ||
+      !validStart(t.start) ||
       !Array.isArray(t.days) ||
       t.days.length < 1 ||
       t.days.length > 7 ||
@@ -89,6 +98,9 @@ const slice = createSlice({
       const days = s.trip?.days ?? []
       if (
         days.slice(p.count).some((d) => d.length) ||
+        !Number.isInteger(p.count) ||
+        !validStart(p.start) ||
+        p.name.trim().length > 60 ||
         p.count < 1 ||
         p.count > 7 ||
         !p.name.trim()

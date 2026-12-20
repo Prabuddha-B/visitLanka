@@ -31,7 +31,7 @@ export default function RecommendationCard({ place }) {
         {place.image && !failed ? (
           <img src={import.meta.env.BASE_URL + place.image} alt={place.imageAlt}
             style={{ objectPosition: place.imagePosition }}
-            loading="lazy" onError={() => setFailed(true)} />
+            loading="lazy" decoding="async" onError={() => setFailed(true)} />
         ) : (
           <div className="photo-placeholder" aria-hidden="true">
             <span>{place.category}</span>

@@ -37,6 +37,10 @@ const local = (p: Place) => Number(p.country === 'Sri Lanka')
 const recommended = (a: Place, b: Place) => local(b) - local(a)
 const terms = (p: Place) =>
   [p.name, p.country, p.location, p.category, ...p.keywords].map(normalize)
+export const popularPlaces = ['ella', 'mirissa-beach', 'kandy']
+  .map((id) => places.find((p) => p.id === id))
+  .filter((place): place is Place => !!place)
+
 export function suggestions(input: string) {
   const q = normalize(input)
   if (!q) return []

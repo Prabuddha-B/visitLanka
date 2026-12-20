@@ -51,6 +51,8 @@ export function Sheet({
   useLayoutEffect(() => {
     const d = ref.current!
     d.showModal()
+    // A scrollable section may lose focus when the drawer finishes sizing.
+    d.querySelector<HTMLButtonElement>('.close')?.focus({ preventScroll: true })
     return () => d.close()
   }, [])
   return createPortal(
@@ -207,19 +209,17 @@ export function Saved({ explore }: { explore: () => void }) {
   return (
     <>
       <button
-        className="vl-saved"
+        className="vl-saved navRound"
+        aria-haspopup="dialog"
         aria-label={'Saved places, ' + ids.length}
         onClick={() => set(true)}
       >
-        <Heart
-          key={ids.length}
-          size={20}
-          fill={ids.length ? 'currentColor' : 'none'}
-        />
-        <span>Saved</span>{' '}
-        <b aria-live="polite" key={'count' + ids.length}>
-          {ids.length}
-        </b>
+        <Heart key={ids.length} size={22} fill="none" />
+        {ids.length > 0 && (
+          <b aria-live="polite" key={'count' + ids.length}>
+            {ids.length}
+          </b>
+        )}
       </button>
       {open && (
         <Sheet
@@ -256,7 +256,14 @@ export function Saved({ explore }: { explore: () => void }) {
                         disabled={!p}
                         onClick={() => show(p)}
                       >
-                        {p && <img src={photo(p)} alt="" />}
+                        {p && (
+                          <img
+                            loading="lazy"
+                            decoding="async"
+                            src={photo(p)}
+                            alt=""
+                          />
+                        )}
                         <span>
                           {p?.country ?? 'Unavailable'}
                           <strong>{p?.name ?? id}</strong>

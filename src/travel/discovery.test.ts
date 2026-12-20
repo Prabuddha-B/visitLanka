@@ -5,9 +5,27 @@ import {
   readDiscovery,
   discoveryUrl,
   suggestions,
+  popularPlaces,
   regions,
 } from './discovery'
 import { places } from './places'
+test('popular navigation choices resolve to their own photographed destination', () => {
+  expect(popularPlaces.length).toBeGreaterThan(0)
+  for (const place of popularPlaces) {
+    expect(place.image).toBeTruthy()
+    expect(discover({ ...defaults, query: place.name }, [])).toEqual([place])
+  }
+})
+test('cross-page searches keep the Pages base and encode special characters', () => {
+  const base = new URL(
+    'index.html',
+    'https://example.org/visitLanka/about.html',
+  )
+  const query = 'Tea & coast + hills'
+  const url = discoveryUrl(base, { ...defaults, query })
+  expect(url.pathname).toBe('/visitLanka/index.html')
+  expect(readDiscovery(url.searchParams)?.query).toBe(query)
+})
 test('recommended order contains the entire catalogue with Sri Lanka first', () => {
   const results = discover(defaults, [])
   expect(results).toHaveLength(places.length)

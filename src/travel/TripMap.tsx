@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Maximize2, Minimize2, LocateFixed, MapPinned } from 'lucide-react'
@@ -6,7 +6,7 @@ import { lookup } from './places'
 
 import { coords } from './coordinates'
 
-export function TripMap({
+export const TripMap = memo(function TripMap({
   order,
   selected,
   pick,
@@ -186,4 +186,4 @@ export function TripMap({
       </footer>
     </section>
   )
-}
+})

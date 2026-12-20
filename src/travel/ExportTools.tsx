@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -11,8 +13,30 @@ import { store, type Trip } from './model'
 import { importTrip } from './storage'
 import { lookup } from './places'
 import { readTrip, serializeTrip, tripFilename } from './tripDocument'
-import { JournalPreview, TripSummary } from './Journal'
+import { TripSummary } from './TripSummary'
 import './journal.css'
+
+type JournalPreviewProps = React.ComponentProps<
+  typeof import('./Journal').JournalPreview
+>
+const JournalPreview = lazy<React.ComponentType<JournalPreviewProps>>(
+  async () => {
+    try {
+      return { default: (await import('./Journal')).JournalPreview }
+    } catch {
+      return {
+        default: ({ close }: { close: () => void }) => (
+          <div role="alert" className="tripToast">
+            Journal unavailable. Reload to retry.
+            <button onClick={close} aria-label="Dismiss">
+              &times;
+            </button>
+          </div>
+        ),
+      }
+    }
+  },
+)
 
 function download(trip: Trip) {
   const url = URL.createObjectURL(
@@ -256,11 +280,19 @@ export function ExportTools({
             </div>
           )}
           {preview && (
-            <JournalPreview
-              trip={trip}
-              direct={preview === 'print'}
-              close={close}
-            />
+            <Suspense
+              fallback={
+                <span className="tripToast" role="status">
+                  Loading journal&hellip;
+                </span>
+              }
+            >
+              <JournalPreview
+                trip={trip}
+                direct={preview === 'print'}
+                close={close}
+              />
+            </Suspense>
           )}
         </>
       ) : (

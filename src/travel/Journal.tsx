@@ -5,31 +5,10 @@ import Logo from '../components/Logo'
 import { dateAt, type Trip } from './model'
 import { lookup, photo } from './places'
 import { coords } from './coordinates'
-import { summary } from './tripDocument'
+import { TripSummary } from './TripSummary'
 import { condition, forecastFor, useWeather } from './weatherService'
 import { WeatherCredit } from './Weather'
 
-const calendar = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'medium',
-  timeZone: 'UTC',
-})
-export function TripSummary({ trip }: { trip: Trip }) {
-  const info = summary(trip)
-  return (
-    <div className="journalSummary">
-      <span>
-        {calendar.format(new Date(info.start))}
-        {info.duration > 1 && ' – ' + calendar.format(new Date(info.end))}
-      </span>
-      <span>
-        {info.duration} {info.duration === 1 ? 'day' : 'days'}
-      </span>
-      <span>
-        {info.stops} {info.stops === 1 ? 'stop' : 'stops'}
-      </span>
-    </div>
-  )
-}
 function Forecast({
   id,
   start,
@@ -65,6 +44,7 @@ export function TravelJournal({ trip }: { trip: Trip }) {
           <span>Travel journal</span>
         </div>
         <img
+          decoding="async"
           className="journalCover"
           src={import.meta.env.BASE_URL + 'images/travel/planner-hero.jpg'}
           alt="Winding road through the hills"
@@ -90,6 +70,7 @@ export function TravelJournal({ trip }: { trip: Trip }) {
               <article className="journalStop" key={stop.id}>
                 {p && (
                   <img
+                    decoding="async"
                     src={photo(p)}
                     alt={p.imageAlt}
                     style={{ objectPosition: p.imagePosition }}

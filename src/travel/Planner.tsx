@@ -5,7 +5,7 @@ import { Plus, CalendarDays } from 'lucide-react'
 import Logo from '../components/Logo'
 import ThemeToggle from '../components/ThemeToggle'
 import '../styles/main.css'
-import { actions, store, dateAt, type Trip } from './model'
+import { actions, store, validStart, type Trip } from './model'
 import { ExportTools } from './ExportTools'
 import { Studio } from './Studio'
 import { lookup, photo } from './places'
@@ -39,7 +39,7 @@ function Setup({ trip, done }: { trip: Trip | null; done: () => void }) {
     }
     if (!name) return fail('name', 'Give your trip a name.')
     if (!start) return fail('start', 'Choose your first day.')
-    if (!/^\d{4}-/.test(start) || !Number.isFinite(+dateAt(start, 0)))
+    if (!validStart(start))
       return fail('start', 'Enter a valid date with a four-digit year.')
     const blocked =
       trip?.days.findIndex((d, i) => i >= count && d.length > 0) ?? -1
@@ -54,7 +54,7 @@ function Setup({ trip, done }: { trip: Trip | null; done: () => void }) {
   return (
     <form className="pad" onSubmit={submit} noValidate>
       <small>Travel notebook</small>
-      <h2>{trip ? 'Edit trip' : 'Plan a trip'}</h2>
+      {trip ? <h2>Edit trip</h2> : <h1>Plan a trip</h1>}
       {requested && !trip && (
         <p>Choose a day for {requested.name} after creating your trip.</p>
       )}
@@ -178,6 +178,7 @@ function Planner() {
             <div className="scenic">
               <img
                 src="images/travel/planner-hero.jpg"
+                decoding="async"
                 alt="Winding road through the hills"
               />
             </div>

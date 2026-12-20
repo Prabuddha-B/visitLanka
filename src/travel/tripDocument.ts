@@ -1,4 +1,4 @@
-﻿import { decode, empty, type Trip } from './model'
+import { decode, empty, type Trip } from './model'
 import { lookup } from './places'
 
 export const fileLimit = 256 * 1024
@@ -50,14 +50,7 @@ export function parseTrip(text: string): Trip {
   )
     throw Error('Choose a VisitLanka trip document, version 1.')
   const trip = decode(JSON.stringify({ ...empty, trip: doc.trip })).trip
-  if (
-    !trip ||
-    !fields(trip, ['name', 'start', 'days']) ||
-    typeof trip.start !== 'string' ||
-    trip.start.startsWith('0000') ||
-    new Date(trip.start + 'T00:00:00Z').toISOString().slice(0, 10) !==
-      trip.start
-  )
+  if (!trip || !fields(trip, ['name', 'start', 'days']))
     throw Error('Invalid trip or start date.')
   for (const stop of trip.days.flat()) {
     if (!fields(stop, ['id', 'note', 'minutes', 'arrival']))

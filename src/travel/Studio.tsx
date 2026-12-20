@@ -1,5 +1,13 @@
 import { StopWeather, WeatherCredit } from './Weather'
-import { useRef, useState, type ReactNode } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import {
   Plus,
   Check,
@@ -21,8 +29,23 @@ import {
 } from 'lucide-react'
 import { actions, dateAt, store, type Trip, type Stop } from './model'
 import { places, lookup, photo } from './places'
-import { TripMap } from './TripMap'
 import './studio.css'
+
+const desktopMap = window.matchMedia('(min-width: 1101px)')
+type TripMapProps = React.ComponentProps<typeof import('./TripMap').TripMap>
+const TripMap = lazy<React.ComponentType<TripMapProps>>(async () => {
+  try {
+    return { default: (await import('./TripMap')).TripMap }
+  } catch {
+    return {
+      default: () => (
+        <section className="glass atlas" role="alert">
+          <p className="offline">Map unavailable. Reload to retry.</p>
+        </section>
+      ),
+    }
+  }
+})
 
 type Props = {
   trip: Trip
@@ -89,7 +112,9 @@ function Library({
               aria-label={(has ? 'Already added ' : 'Add ') + nameOf(id)}
               onClick={() => add(id)}
             >
-              {p && <img src={photo(p)} alt="" />}
+              {p && (
+                <img loading="lazy" decoding="async" src={photo(p)} alt="" />
+              )}
               <span>
                 {nameOf(id)}
                 <em>{p?.country ?? 'Unavailable'}</em>
@@ -184,7 +209,15 @@ function Visit({
       <div className="visit">
         <div className="scene">
           <StopWeather id={id} start={trip.start} day={day} />
-          {p && <img src={photo(p)} alt="" draggable={false} />}
+          {p && (
+            <img
+              loading="lazy"
+              decoding="async"
+              src={photo(p)}
+              alt=""
+              draggable={false}
+            />
+          )}
           <button
             className="selectVisit"
             aria-pressed={active}
@@ -328,12 +361,23 @@ export function Studio({
 }: Props) {
   const [tab, setTab] = useState<Tab>('Itinerary'),
     [selected, select] = useState('')
+  const [mapNeeded, enableMap] = useState(desktopMap.matches)
+  useEffect(() => {
+    if (mapNeeded) return
+    if (tab === 'Map' || desktopMap.matches) {
+      enableMap(true)
+      return
+    }
+    const enable = () => enableMap(true)
+    desktopMap.addEventListener('change', enable)
+    return () => desktopMap.removeEventListener('change', enable)
+  }, [mapNeeded, tab])
   const stops = trip.days[day],
     list = useRef<HTMLOListElement>(null)
   const suggestions = [...new Set([...saved, 'ella', 'galle', 'mirissa-beach'])]
     .filter((id) => lookup.has(id))
     .slice(0, 3)
-  function highlight(id: string) {
+  const highlight = useCallback((id: string) => {
     select(id)
     if (document.querySelector('.atlas.expanded')) return
     setTab('Itinerary')
@@ -350,7 +394,7 @@ export function Studio({
           ?.querySelector<HTMLButtonElement>('.selectVisit')
           ?.focus({ preventScroll: true })
     })
-  }
+  }, [])
   function insert(id: string) {
     add(id)
     highlight(id)
@@ -360,7 +404,7 @@ export function Studio({
       <header className="panorama">
         <div>
           <small>Travel Studio</small>
-          <h1>{trip.name}</h1>
+          <h1 data-long={trip.name.length > 28}>{trip.name}</h1>
           <div className="summary">
             <CalendarDays />
             {dateAt(trip.start, 0).toLocaleDateString('en-GB', {
@@ -446,7 +490,7 @@ export function Studio({
                 <p>Choose a starting point for Day {day + 1}.</p>
                 {suggestions.map((id) => (
                   <button key={id} onClick={() => insert(id)}>
-                    <img alt="" src={photo(lookup.get(id)!)} />
+                    <img decoding="async" alt="" src={photo(lookup.get(id)!)} />
                     <span>{nameOf(id)}</span>
                     <Plus />
                   </button>
@@ -471,11 +515,21 @@ export function Studio({
             </li>
           </ol>
         </section>
-        <TripMap
-          order={JSON.stringify(stops.map((s) => s.id))}
-          selected={selected}
-          pick={highlight}
-        />
+        {mapNeeded && (
+          <Suspense
+            fallback={
+              <section className="glass atlas" aria-busy="true">
+                <p className="offline">Loading map&hellip;</p>
+              </section>
+            }
+          >
+            <TripMap
+              order={JSON.stringify(stops.map((s) => s.id))}
+              selected={selected}
+              pick={highlight}
+            />
+          </Suspense>
+        )}
       </div>
       {stops.length > 0 && <WeatherCredit />}
       <div className="sr-only" role="status">

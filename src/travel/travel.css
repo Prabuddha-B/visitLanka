@@ -43,9 +43,7 @@
   height: 18px;
   flex: none;
 }
-.vl :is(.round, .pill, .tools button),
-.vl-saved,
-.goPlan {
+.vl :is(.round, .pill) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,29 +61,25 @@
   border: 1px solid var(--edgeLine);
   background: var(--surface);
 }
-.vl .pill,
-.goPlan {
+.vl .pill {
   padding: 12px 20px;
 }
-.vl .primary,
-.site-header .goPlan {
+.vl .primary {
   background: var(--accent, #af421e);
   color: #fff;
   border-color: transparent;
   text-shadow: none;
 }
-[data-theme='dark'] :is(.vl .primary, .site-header .goPlan) {
+[data-theme='dark'] .vl .primary {
   color: #081321;
 }
-.vl :is(button:enabled, a):hover,
-.goPlan:hover {
+.vl :is(button:enabled, a):hover {
   box-shadow: var(--glow, 0 6px 18px #11261515);
   transform: translateY(-2px);
 }
 .vl button:disabled {
   opacity: 0.48;
 }
-.vl-saved:hover,
 .vl .savedRow .round,
 .vl .pill[aria-pressed='true']:not(.primary) {
   color: var(--action);
@@ -102,64 +96,6 @@
 }
 .vl-warning button {
   text-decoration: underline;
-}
-.site-header nav:has(.vl-saved) {
-  gap: 1vw;
-  padding-inline: 3vw;
-}
-.site-header nav:has(.vl-saved) .links {
-  gap: 1.5vw;
-}
-@media (min-width: 971px) {
-  .site-header nav:has(.vl-saved) {
-    font-size: clamp(14px, 1.12vw, 18px);
-  }
-  .site-header nav:has(.vl-saved) .search {
-    width: 31vw;
-  }
-  .site-header nav:has(.vl-saved) .brand svg {
-    width: 4vw;
-  }
-  .site-header nav:has(.vl-saved) .brand {
-    font-size: 2.3vw;
-  }
-}
-@media (max-width: 1200px) {
-  .vl-saved span {
-    display: none;
-  }
-  .site-header .goPlan {
-    padding: 10px;
-  }
-  .site-header nav:has(.vl-saved) .search input {
-    font-size: 14px;
-  }
-}
-@media (max-width: 970px) {
-  .site-header nav:has(.vl-saved) .menu-toggle {
-    order: 5;
-  }
-  .site-header nav:has(.vl-saved) .links {
-    flex-wrap: wrap;
-  }
-  .site-header .goPlan {
-    width: 100%;
-  }
-}
-@media (max-width: 540px) {
-  .site-header nav:has(.vl-saved) .brand {
-    font-size: 23px;
-  }
-  .site-header nav:has(.vl-saved) .brand svg {
-    width: 34px;
-  }
-  .site-header nav:has(.vl-saved) .menu-toggle {
-    font-size: 0;
-    gap: 0;
-  }
-  .vl-saved {
-    gap: 4px;
-  }
 }
 .card-photo {
   position: relative;
@@ -248,10 +184,7 @@ dialog.sheet {
 .savedRow,
 .savedRow > button:first-child,
 .choice,
-.tools,
-.tripHead,
 .plannerNav,
-.days,
 .find,
 .fields {
   display: flex;
@@ -281,8 +214,7 @@ dialog.sheet {
   text-align: left;
 }
 .savedRow img,
-.choice img,
-.schedule li img {
+.choice img {
   width: 70px;
   height: 82px;
   object-fit: cover;
@@ -301,14 +233,11 @@ dialog.sheet {
   width: min(90%, 1390px);
   margin: 5vh auto 80px;
 }
-.start,
-.workspace {
+.start {
   display: grid;
   grid-template-columns: 40% 1fr;
 }
-.start,
-.library,
-.schedule li {
+.start {
   border: 1px solid var(--edgeLine);
   border-radius: 22px;
   background: var(--surface);
@@ -351,118 +280,16 @@ dialog.sheet {
   margin-top: 6px;
   min-width: 0;
 }
-.tripHead {
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-.tools {
-  gap: 3px;
-}
-.workspace {
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: 4vw;
-}
-.library {
-  padding: 22px;
-  align-self: start;
-}
 .find {
   margin: 14px 0;
 }
 .vl .find input {
   margin: 0;
 }
-.switcher {
-  color: var(--action);
-  font-size: 14px;
-  min-height: 44px;
-}
-.choices {
-  max-height: 50vh;
-  overflow: auto;
-}
-.choices:empty:after {
-  content: 'No matches. Try another name.';
-}
-.choice span {
-  flex: 1;
-  font-weight: bold;
-}
-.choice em {
-  font: 500 13px Manrope;
-  color: var(--sub);
-  display: block;
-}
-.days {
-  overflow: auto;
-  padding: 6px;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--paper);
-}
-.schedule h2 {
-  font-size: clamp(32px, 3vw, 48px);
-  margin: 25px 0;
-}
-.schedule ol {
-  border-left: 1px solid #bb975e;
-  margin: 14px 0 20px 15px;
-  padding-left: 23px;
-}
-.schedule li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 16px 0;
-  padding: 20px;
-  flex-wrap: wrap;
-}
-.schedule li b {
-  position: absolute;
-  left: -40px;
-  background: var(--gold);
-  color: #102d26;
-  border-radius: 50%;
-  width: 31px;
-  text-align: center;
-  line-height: 31px;
-}
-.schedule li img {
-  width: 100px;
-  height: 115px;
-}
-.stop {
-  flex: 1 1 150px;
-  min-width: 0;
-}
-.vl .stop input {
-  border: 0;
-  padding: 8px;
-  background: transparent;
-  border-bottom: 1px solid var(--edgeLine);
-  border-radius: 0;
-}
-.vl .tools select {
-  width: auto;
-  font-size: 14px;
-  margin: 0;
-}
-.schedule [role='status'] {
-  font-size: 14px;
-  color: var(--action);
-}
 @media (max-width: 1023px) {
-  .workspace,
   .start {
     display: flex;
     flex-direction: column;
-  }
-  .library {
-    order: 2;
-    width: 100%;
   }
   .start img {
     height: 20vh;
@@ -476,24 +303,6 @@ dialog.sheet {
   .plannerNav .brand svg {
     width: 42px;
   }
-  .tripHead {
-    align-items: start;
-    flex-direction: column;
-  }
-  .schedule li {
-    padding: 12px;
-    gap: 8px;
-  }
-  .schedule li img {
-    width: 60px;
-    height: 72px;
-  }
-  .schedule .tools {
-    flex-wrap: wrap;
-  }
-  .vl .tools select {
-    padding: 8px 4px;
-  }
   .plannerNav {
     padding: 15px 3%;
     gap: 6px;
@@ -505,9 +314,6 @@ dialog.sheet {
 @media (prefers-reduced-motion: no-preference) {
   .sheet[open] {
     animation: slideIn 0.24s ease-out;
-  }
-  .schedule li {
-    animation: arrive 0.22s ease-out;
   }
   @keyframes slideIn {
     from {
@@ -529,85 +335,12 @@ dialog.sheet {
   }
 }
 
-.planner .tripHead {
-  background:
-    linear-gradient(90deg, #061f21ee, #092324ac 55%, #08171c66),
-    url('/images/travel/planner-hero.jpg') center 51% / cover;
-  color: #fff;
-  padding: clamp(22px, 3vw, 40px);
-  border-radius: 22px;
-}
-.planner .tripHead small {
-  color: #f2d492;
-}
-.planner .tripHead p {
-  color: #f3f5f3;
-  margin-bottom: 0;
-}
-.planner .tripHead .pill {
-  background: #06172288;
-  border-color: #ffffff88;
-}
-.library .switcher:disabled {
-  opacity: 1;
-  color: var(--sub);
-}
-.vl .choice img,
 .vl .savedRow img {
   flex: none;
 }
 .vl .savedRow button:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-@media (max-width: 970px) {
-  #navigation:not(.is-open) .goPlan {
-    display: none;
-  }
-}
-@media (max-width: 400px) {
-  .site-header nav:has(.vl-saved) .brand svg {
-    display: none;
-  }
-}
-#recommendations {
-  padding-top: clamp(130px, 10vw, 210px);
-}
-.site-header nav:has(.vl-saved) {
-  padding-block: clamp(12px, 1.35vw, 26px);
-  gap: clamp(8px, 1vw, 20px);
-}
-.vl-saved b {
-  display: grid;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding-inline: 5px;
-  border-radius: 20px;
-  background: #ebcd90;
-  color: #102d26;
-  font-size: 13px;
-}
-.vl-saved:hover {
-  color: #ffdfa1;
-}
-@media (max-width: 970px) {
-  #recommendations {
-    padding-top: 11.5rem;
-  }
-  .site-header nav:has(.vl-saved) {
-    padding-inline: 4vw;
-  }
-  .site-header .vl-saved {
-    margin-left: auto;
-  }
-  .site-header nav:has(.vl-saved) .links {
-    gap: 10px;
-  }
-  .site-header .menu-toggle {
-    min-width: 44px;
-    justify-content: center;
-  }
 }
 #results .recommendation:is(:hover, :focus-within) {
   box-shadow: 0 15px 36px #80401424;
@@ -862,4 +595,28 @@ dialog.sheet {
       transform: scale(1.22);
     }
   }
+}
+
+.newTrip h1 {
+  font-size: clamp(36px, 4vw, 58px);
+}
+@media (max-width: 365px) {
+  .plannerNav .brand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .plannerNav .brand svg {
+    width: 30px;
+  }
+  .plannerNav a:nth-child(2) {
+    font-size: 14px;
+  }
+}
+:root:not([data-theme='dark'])
+  :is(.vl, .explorerUI, .filterSheet)
+  :is(button, a, select):focus-visible,
+:root:not([data-theme='dark'])
+  :is(.recommendation h3 button, .closeExplore):focus-visible {
+  outline-color: #a33c1b;
+  box-shadow: 0 0 0 2px white;
 }

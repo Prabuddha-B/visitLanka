@@ -1,0 +1,646 @@
+.vlHeader {
+  --cream: #fff5e5;
+  --champagne: #ffd47e;
+  --navInk: #102722;
+  --navGlass: #06222be8;
+  --control: clamp(44px, 2.9vw, 48px);
+  --actionGap: clamp(12px, 0.95vw, 18px);
+  --planWidth: clamp(132px, 8.6vw, 154px);
+  --navEase: cubic-bezier(0.22, 0.7, 0.3, 1);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 15;
+  color: var(--cream);
+  background: linear-gradient(180deg, #001b28a6, transparent);
+  font:
+    500 clamp(16px, 1.19vw, 20px)/1.25 Manrope,
+    sans-serif;
+}
+.vlHeader.contactNav {
+  position: sticky;
+}
+.vlHeader .navRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(78px, 6.15vw, 104px);
+  padding: env(safe-area-inset-top) max(2.5vw, env(safe-area-inset-right)) 0
+    max(2.8vw, env(safe-area-inset-left));
+}
+.vlHeader .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.55vw;
+  white-space: nowrap;
+  color: var(--champagne);
+  --gold: var(--champagne);
+  font: 500 clamp(30px, 2.42vw, 46px)/1 var(--editorial);
+  text-shadow: 0 2px 14px #00161d88;
+}
+.vlHeader .brand svg {
+  width: clamp(52px, 4.75vw, 92px);
+  flex: none;
+  transform-origin: 50% 80%;
+}
+.navCapsule,
+.vlHeader .navRound,
+.navPlan,
+.navActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navCapsule,
+.vlHeader .navRound {
+  background: var(--navGlass);
+  border: 1px solid #fff2c44f;
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 2px 12px #05171c10;
+  border-radius: 999px;
+}
+.navCapsule {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(410px, 33vw, 600px);
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-color: #92d6c957;
+  color: var(--cream);
+}
+.navCapsule a {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 44px;
+  border-radius: 40px;
+}
+.navCapsule span {
+  position: absolute;
+  inset: 6px auto 6px 8px;
+  width: calc((100% - 16px) / 4);
+  pointer-events: none;
+}
+.navCapsule span:before {
+  content: '';
+  position: absolute;
+  inset: 0 6%;
+  border-radius: 40px;
+  background: var(--cream);
+  box-shadow: 0 2px 8px #0002;
+}
+.navCapsule a[aria-current] {
+  color: #08252b;
+  font-weight: 700;
+}
+.navCapsule a:not([aria-current]):hover {
+  color: var(--champagne);
+  background: #ffffff0f;
+}
+.navActions {
+  position: relative;
+  gap: var(--actionGap);
+}
+.vlHeader .navRound {
+  position: relative;
+  flex: none;
+  color: inherit;
+  width: var(--control);
+  height: var(--control);
+  padding: 0;
+}
+.vlHeader .navRound svg,
+.navPlan svg,
+.navSearchForm svg {
+  width: clamp(21px, 1.5vw, 25px);
+  height: auto;
+  stroke-width: 1.9;
+  flex: none;
+}
+.vlHeader .navRound:hover,
+.vlHeader .navSearch[aria-expanded='true'] {
+  background: var(--cream);
+  color: #10272c;
+  border-color: var(--cream);
+}
+.vlHeader .navSearch[aria-expanded='true'] {
+  box-shadow: 0 0 12px #ffd99242;
+}
+.vlHeader .vl-saved b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 4px;
+  border-radius: 18px;
+  background: var(--champagne);
+  color: #102722;
+  font: 700 11px Manrope;
+  box-shadow: 0 1px 4px #03151940;
+}
+.vlHeader .theme-toggle.navRound {
+  margin: 0;
+  order: initial;
+}
+.vlHeader .theme-toggle.navRound span {
+  display: grid;
+  place-items: center;
+}
+.vlHeader .theme-toggle svg {
+  grid-area: 1/1;
+}
+.vlHeader .dayIcon,
+[data-theme='dark'] .vlHeader .nightIcon {
+  opacity: 0;
+  transform: rotate(-80deg) scale(0.5);
+}
+[data-theme='dark'] .vlHeader .dayIcon {
+  opacity: 1;
+  transform: none;
+}
+.navPlan {
+  width: var(--planWidth);
+  height: var(--control);
+  background: linear-gradient(110deg, #ffdc90, #fac769);
+  border-radius: 50px;
+  color: #102423;
+  gap: 4px;
+  white-space: nowrap;
+  font-weight: 700;
+  box-shadow: 0 4px 14px #00171617;
+}
+.navActions .navPlan {
+  margin-left: 8px;
+}
+.navPlan svg {
+  width: 1.1em;
+  stroke-width: 2.2;
+}
+.navPlan:hover {
+  transform: translateY(-2px);
+}
+.navPlan:hover svg {
+  transform: translate(2px, -2px);
+}
+.vlHeader .navMenu {
+  display: none;
+}
+.vlHeader :is(button, a):focus-visible {
+  outline: 2px solid #ffcf6e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #082532;
+}
+.vlHeader.solid {
+  background: #faf6edfa;
+  box-shadow: 0 2px 18px #00192114;
+  color: #12332d;
+  border-bottom: 1px solid #8b70412b;
+}
+.vlHeader.solid .navRow {
+  min-height: 76px;
+}
+.vlHeader.solid .brand {
+  color: inherit;
+  --gold: #99722e;
+  text-shadow: none;
+}
+.vlHeader.solid .navRound {
+  background: #0b312b0a;
+  border-color: #133b322b;
+}
+.vlHeader.solid .navRound:is(:hover, [aria-expanded='true']) {
+  background: #10372f;
+  color: var(--cream);
+}
+[data-theme='dark'] .vlHeader.solid {
+  background: #081729f7;
+  color: var(--cream);
+}
+[data-theme='dark'] .vlHeader.solid .brand {
+  color: var(--champagne);
+  --gold: var(--champagne);
+}
+[data-theme='dark'] .vlHeader.solid .navRound {
+  background: #ffffff0b;
+  border-color: #fff3ca40;
+}
+[data-theme='dark']
+  .vlHeader.solid
+  .navRound:is(:hover, [aria-expanded='true']) {
+  background: var(--cream);
+  color: var(--navInk);
+}
+main #recommendations:has(.results-intro) {
+  padding-top: calc(102px + env(safe-area-inset-top));
+}
+@supports (
+  (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))
+) {
+  .vlHeader {
+    --navGlass: #021c245e;
+  }
+  .vlHeader :is(.navCapsule, .navRound),
+  .vlHeader.solid {
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .vlHeader.solid {
+    background: #faf6edea;
+  }
+  [data-theme='dark'] .vlHeader.solid {
+    background: #081729e6;
+  }
+  .vlHeader.solid .navCapsule {
+    background: #05272de8;
+  }
+}
+.vlHeader dialog {
+  color: var(--navInk);
+  margin: 0;
+  border: 0;
+  padding: 0;
+  max-width: none;
+  overscroll-behavior: contain;
+  font:
+    500 16px/1.35 Manrope,
+    sans-serif;
+}
+#navSearchPanel {
+  --outset: 4px;
+  --panel: #fff4e1;
+  --line: #8a6a3533;
+  --hover: #bc822616;
+  position: absolute;
+  inset: calc(100% + 12px) calc(-1 * var(--outset)) auto auto;
+  width: clamp(360px, 23vw, 394px);
+  background: var(--panel);
+  border-radius: 19px;
+  box-shadow:
+    0 14px 44px #02161f38,
+    0 0 0 1px #fff6e573;
+  overflow: visible;
+}
+#navSearchPanel:before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  right: calc(
+    var(--planWidth) + 2.5 * var(--control) + 3 * var(--actionGap) + 8px +
+      var(--outset)
+  );
+  transform: translateX(50%);
+  border: 11px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--panel);
+}
+[data-theme='dark'] #navSearchPanel {
+  --panel: #102537;
+  --line: #f2d29233;
+  --hover: #ffffff0c;
+  color: var(--cream);
+  box-shadow:
+    0 16px 48px #02161f55,
+    0 0 0 1px #ffd47e55;
+}
+.navSearchForm {
+  padding: 13px 18px 10px;
+  max-height: calc(100dvh - 115px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+.navQuery {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b99b65;
+  border-radius: 50px;
+  background: #ffffff16;
+  padding: 0 3px;
+}
+.navQuery:focus-within {
+  box-shadow: 0 0 0 2px #e1bb6f42;
+}
+.navQuery input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  outline: none;
+  background: none;
+  font:
+    500 17px Manrope,
+    sans-serif;
+  padding: 0 5px;
+}
+.navQuery input::-webkit-search-cancel-button {
+  display: none;
+}
+.navQuery input::placeholder {
+  color: inherit;
+  opacity: 0.72;
+}
+.navQuery button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+}
+.navQuery button:hover {
+  background: var(--hover);
+}
+.navQuery button:last-child svg {
+  width: 19px;
+}
+.navSearchCaption {
+  font-size: 16px;
+  margin: 13px 2px 5px;
+  font-weight: 600;
+}
+.navSearchForm li {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 72px;
+  padding: 7px 4px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.navSearchForm li + li {
+  border-top: 1px solid var(--line);
+}
+.navSearchForm li:is(:hover, [aria-selected='true']) {
+  background: var(--hover);
+  border-radius: 10px;
+}
+.navSearchForm li[aria-selected='true'] {
+  outline: 2px solid #bd8d43;
+  outline-offset: -2px;
+}
+.navSearchForm img {
+  flex: none;
+  width: 78px;
+  height: 59px;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 2px 5px #08182224;
+}
+.navSearchForm li svg {
+  margin-left: auto;
+  width: 21px;
+}
+.navSearchForm li:hover svg {
+  transform: translate(2px, -2px);
+}
+.navSearchForm li small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+.navSearchForm li div {
+  overflow-wrap: anywhere;
+}
+.vlHeader dialog::backdrop {
+  background: #03142180;
+  backdrop-filter: blur(5px);
+}
+html:has(.vlHeader dialog:modal) {
+  overflow: hidden;
+}
+#navDrawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(90%, 380px);
+  height: 100dvh;
+  max-height: none;
+  background: #092c2b;
+  color: var(--cream);
+  box-shadow: -14px 0 44px #00172144;
+}
+[data-theme='dark'] #navDrawer {
+  background: #091c30;
+}
+#navDrawer > div {
+  padding: calc(18px + env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    calc(26px + env(safe-area-inset-bottom)) 20px;
+  min-height: 100%;
+}
+#navDrawer .drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#navDrawer .brand {
+  color: var(--champagne);
+  --gold: var(--champagne);
+}
+#navDrawer nav {
+  display: grid;
+  gap: 6px;
+  margin: 28px 0;
+  padding-block: 20px;
+  border-block: 1px solid #f1d69233;
+}
+#navDrawer nav a {
+  padding: 14px 18px;
+  border-radius: 30px;
+  font: 600 18px Manrope;
+}
+#navDrawer nav a[aria-current] {
+  color: #10272c;
+  background: var(--cream);
+}
+#navDrawer .navPlan {
+  width: 100%;
+  height: 48px;
+}
+#navDrawer .theme-toggle {
+  width: 100%;
+  margin-top: 16px;
+  gap: 10px;
+  color: inherit;
+  background: #ffffff0a;
+  border-color: #ffffff38;
+  font-size: 14px;
+}
+@media (min-width: 1140px) and (max-width: 1499px) {
+  .vlHeader:not(.solid) #navSearchPanel {
+    width: clamp(304px, 23.9vw, 360px);
+    --outset: 1.6vw;
+  }
+  .vlHeader:not(.solid) .navSearchForm li {
+    min-height: 62px;
+  }
+  .vlHeader:not(.solid) .navSearchForm img {
+    width: 66px;
+    height: 50px;
+  }
+}
+/* Keep the island outline visible below the panel on short laptop screens. */
+@media (min-width: 1140px) and (max-height: 880px) {
+  .vlHeader:not(.solid) .navSearchForm {
+    padding-block: 9px 6px;
+  }
+  .vlHeader:not(.solid) .navSearchCaption {
+    margin-block: 7px 2px;
+    font-size: 15px;
+  }
+  .vlHeader:not(.solid) .navSearchForm li {
+    min-height: 50px;
+    padding-block: 4px;
+    font-size: 16px;
+    gap: 14px;
+  }
+  .vlHeader:not(.solid) .navSearchForm img {
+    width: 54px;
+    height: 40px;
+  }
+}
+@media (max-width: 1139px) {
+  .vlHeader {
+    --actionGap: 10px;
+    --control: 44px;
+  }
+  .vlHeader .navCapsule,
+  .navActions > .theme-toggle.navRound,
+  .navActions > .navPlan {
+    display: none;
+  }
+  .vlHeader .navMenu {
+    display: flex;
+  }
+  .vlHeader .navRow,
+  .vlHeader.solid .navRow {
+    min-height: calc(70px + env(safe-area-inset-top));
+    padding-inline: max(3.5vw, env(safe-area-inset-left))
+      max(3.5vw, env(safe-area-inset-right));
+  }
+  .vlHeader .brand {
+    gap: 6px;
+    font-size: clamp(23px, 4.4vw, 33px);
+    order: initial;
+  }
+  .vlHeader .brand svg {
+    width: 1.6em;
+  }
+  #navSearchPanel {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    max-height: 100dvh;
+    border-radius: 0 0 22px 22px;
+    overflow: hidden;
+  }
+  #navSearchPanel:before {
+    display: none;
+  }
+  .navSearchForm {
+    max-width: 600px;
+    margin: auto;
+    max-height: calc(95dvh - env(safe-area-inset-bottom));
+    padding: calc(18px + env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-right)) 15px
+      max(18px, env(safe-area-inset-left));
+  }
+  main #recommendations:has(.results-intro) {
+    padding-top: calc(92px + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 420px) {
+  .vlHeader {
+    --actionGap: 6px;
+  }
+  .vlHeader .brand {
+    font-size: 23px;
+  }
+  .navSearchForm li {
+    gap: 12px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .vlHeader {
+    --actionGap: 3px;
+  }
+  .vlHeader .brand {
+    font-size: 21px;
+    gap: 4px;
+  }
+  .vlHeader .brand svg {
+    width: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vlHeader .navRow {
+    transition: min-height 0.22s var(--navEase);
+  }
+  .navCapsule span,
+  .vlHeader .theme-toggle svg {
+    transition:
+      transform 0.26s var(--navEase),
+      opacity 0.2s;
+  }
+  .vlHeader :is(a, button, svg),
+  .vlHeader,
+  .navSearchForm li {
+    transition:
+      transform 0.22s var(--navEase),
+      background-color 0.22s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .vlHeader .brand:hover svg {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .vlHeader dialog {
+    transition:
+      opacity 0.2s,
+      transform 0.23s var(--navEase),
+      display 0.23s allow-discrete,
+      overlay 0.23s allow-discrete;
+  }
+  .vlHeader dialog::backdrop {
+    transition:
+      opacity 0.2s,
+      display 0.23s allow-discrete,
+      overlay 0.23s allow-discrete;
+  }
+  .vlHeader dialog:not([open]),
+  .vlHeader dialog:not([open])::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #navDrawer:not([open]) {
+    transform: translateX(100%);
+  }
+  #navSearchPanel:not([open]) {
+    transform: translateY(-10px) scale(0.99);
+  }
+  @starting-style {
+    .vlHeader dialog[open],
+    .vlHeader dialog[open]::backdrop {
+      opacity: 0;
+    }
+    #navSearchPanel[open] {
+      transform: translateY(-10px) scale(0.99);
+    }
+    #navDrawer[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vlHeader :is(a, button, svg):hover {
+    transform: none;
+  }
+}
