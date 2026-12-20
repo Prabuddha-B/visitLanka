@@ -1,3 +1,4 @@
+import { StopWeather, WeatherCredit } from './Weather'
 import { useRef, useState } from 'react'
 import {
   Plus,
@@ -181,6 +182,7 @@ function Visit({
       <b className="number">{index + 1}</b>
       <div className="visit">
         <div className="scene">
+          <StopWeather id={id} start={trip.start} day={day} />
           {p && <img src={photo(p)} alt="" draggable={false} />}
           <button
             className="selectVisit"
@@ -472,6 +474,7 @@ export function Studio({
           pick={highlight}
         />
       </div>
+      {stops.length > 0 && <WeatherCredit />}
       <div className="sr-only" role="status">
         {message}
       </div>

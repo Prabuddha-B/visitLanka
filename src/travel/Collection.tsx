@@ -1,3 +1,4 @@
+import { WeatherPanel } from './Weather'
 import {
   useEffect,
   useLayoutEffect,
@@ -128,6 +129,7 @@ function Details({ place }: { place: Place }) {
         <small>{place.country}</small>
         <h2>{place.name}</h2>
         <Clock place={place} />
+        <WeatherPanel id={place.id} />
         <p>{place.description}</p>
         <div className="tip">
           <small>Travel tip</small>
