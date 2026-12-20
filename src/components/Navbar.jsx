@@ -1,3 +1,4 @@
+import {Saved} from '../travel/Collection'
 import ThemeToggle from './ThemeToggle'
 import { gsap } from 'gsap'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -55,8 +56,9 @@ export default function Navbar({ about = false, contact = false, inputRef, onSea
             <a href="index.html" aria-current={about || contact ? undefined : 'page'}>Home</a>
             <a href="about.html" aria-current={about ? 'page' : undefined}>About Us</a>
             <a href="contact.html" aria-current={contact ? 'page' : undefined}>Contact Us</a>
+            {onSearch && <a className="goPlan" href="planner.html">Plan trip ↗</a>}
           </div>
-          {onSearch && <SearchBar inputRef={inputRef} onSearch={onSearch} onClear={() => {
+          {onSearch && <SearchBar inputRef={inputRef} onSearch={query => { setOpen(false); onSearch(query) }} onClear={() => {
             if (open) {
               setOpen(false)
               toggle.current.focus()
@@ -64,6 +66,10 @@ export default function Navbar({ about = false, contact = false, inputRef, onSea
             onClear()
           }} />}
         </div>
+        {onSearch && <Saved explore={() => {
+          inputRef.current.value = 'countries'
+          onSearch('countries')
+        }} />}
         <ThemeToggle />
       </nav>
     </header>

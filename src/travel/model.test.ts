@@ -1,0 +1,42 @@
+import { test, expect } from 'vitest'
+import { actions as a, empty, decode, reducer, dateAt } from './model'
+const setup = { name: 'Hills to coast', start: '2027-01-31', count: 2 }
+const first = reducer(
+  reducer(empty, a.setup(setup)),
+  a.add({ day: 0, id: 'ella' }),
+)
+test('bookmarks are independent of stops', () => {
+  const saved = reducer(first, a.toggle('ella'))
+  expect(reducer(saved, a.erase()).saved).toEqual(['ella'])
+  expect(reducer(saved, a.toggle('ella'))).toEqual(first)
+})
+test('duplicate day entries cannot overwrite notes', () => {
+  const annotated = reducer(first, a.edit({ day: 0, id: 'ella', note: 'Tea' }))
+  expect(reducer(annotated, a.add({ day: 0, id: 'ella' }))).toEqual(annotated)
+  const both = reducer(annotated, a.add({ day: 1, id: 'ella' }))
+  expect(reducer(both, a.edit({ day: 0, id: 'ella', move: 1 }))).toEqual(both)
+})
+test('move preserves notes and prevents shortening occupied days', () => {
+  const noted = reducer(first, a.edit({ day: 0, id: 'ella', note: 'Bridge' }))
+  const moved = reducer(noted, a.edit({ day: 0, id: 'ella', move: 1 }))
+  expect(moved.trip?.days).toEqual([[], [{ id: 'ella', note: 'Bridge' }]])
+  expect(reducer(moved, a.setup({ ...setup, count: 1 }))).toEqual(moved)
+})
+test('stops can reorder and survive serialisation', () => {
+  const two = reducer(first, a.add({ day: 0, id: 'kandy' }))
+  const result = reducer(two, a.edit({ day: 0, id: 'kandy', shift: -1 }))
+  expect(decode(JSON.stringify(result)).trip?.days[0].map((s) => s.id)).toEqual(
+    ['kandy', 'ella'],
+  )
+})
+test('invalid and future records are rejected', () => {
+  for (const raw of [
+    '{',
+    '{}',
+    JSON.stringify({ ...empty, version: 2 }),
+    JSON.stringify({ ...first, trip: { ...first.trip, days: [null] } }),
+  ])
+    expect(() => decode(raw)).toThrow()
+})
+test('calendar rolls into February', () =>
+  expect(dateAt(setup.start, 1).getDate()).toBe(1))
