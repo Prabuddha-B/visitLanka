@@ -1,3 +1,4 @@
+import { Box, ArrowUpRight } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import useJourneyAnimation from '../hooks/useJourneyAnimation'
 import {sigiriya,destinations} from '../data/destinations'
@@ -32,6 +33,11 @@ function Route({index, animated = false}){
    </svg>
    <small>{number(index)} / 04</small>{title(index)}
   </aside>
+  {index===0&&<a className="sigiriya-tour" href={import.meta.env.BASE_URL+'sigiriya.html'}
+    target="_blank" rel="noopener noreferrer" aria-label="Interactive 3D tour of Sigiriya (opens in a new tab)">
+    <Box size={17} aria-hidden="true"/> Interactive 3D Tour <ArrowUpRight size={16} aria-hidden="true"/>
+    <span>Live 3D</span>
+  </a>}
   <nav className="atlas-bar indicators" aria-label="Island journey">
    <div className="atlas-stops">
     {stops.map((s,i)=><a className="explore" href={link(i)} aria-current={index===i?'step':undefined} key={s.id}>{title(i)}</a>)}
