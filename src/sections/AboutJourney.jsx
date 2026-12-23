@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { milestones } from '../data/about'
+import { chapters } from '../data/about'
 
 export default function AboutJourney() {
   const [index, setIndex] = useState(0)
   const previous = useRef(0)
   const timeline = useRef(null)
-  const count = milestones.length
+  const count = chapters.length
 
   useLayoutEffect(() => {
     const last = previous.current
@@ -45,10 +45,10 @@ export default function AboutJourney() {
   return (
     <section className="about-journey" ref={timeline} aria-labelledby="journey-title">
       <div className="about-width about-section">
-        <h2 id="journey-title">Our <em>journey</em></h2>
-        <div className="year-selector" role="tablist" aria-label="Company milestones"
+        <h2 id="journey-title">Featured <em>destinations</em></h2>
+        <div className="year-selector" role="tablist" aria-label="Destination chapters"
           style={{ '--progress': index / (count - 1) }} onKeyDown={selectWithKeyboard}>
-          {milestones.map(([year], i) => (
+          {chapters.map(([year], i) => (
             <button key={year} id={'year-' + year} role="tab" aria-selected={index === i}
               tabIndex={index === i ? 0 : -1} aria-controls={'story-' + year} onClick={() => setIndex(i)}>
               {year}
@@ -57,31 +57,31 @@ export default function AboutJourney() {
         </div>
         <div className="journey-layout">
           <div className="year-stories">
-            {milestones.map(([year, title, story], i) => (
+            {chapters.map(([year, title, story], i) => (
               <div key={year} role="tabpanel" id={'story-' + year} aria-labelledby={'year-' + year}
                 aria-hidden={index !== i} tabIndex={index === i ? 0 : -1}>
-                <time dateTime={year}>{year}</time>
+                <span className="chapter-number">{year}</span>
                 <h3>{title}</h3>
                 <p>{story}</p>
               </div>
             ))}
           </div>
           <div className="year-photos">
-            {milestones.map(([year, , , image, alt], i) => (
+            {chapters.map(([year, , , image, alt], i) => (
               <img key={year} src={import.meta.env.BASE_URL + 'images/' + image}
                 alt={alt} aria-hidden={index !== i} loading="lazy" />
             ))}
           </div>
           <div className="year-controls">
             {[-1, 1].map(step => (
-              <button key={step} aria-label={step === 1 ? 'Next milestone' : 'Previous milestone'}
+              <button key={step} aria-label={step === 1 ? 'Next chapter' : 'Previous chapter'}
                 onClick={() => setIndex((index + step + count) % count)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M2 12h19m-8-8 8 8-8 8" />
                 </svg>
               </button>
             ))}
-            <span className="sr-only" aria-live="polite">{milestones[index][0]} · {milestones[index][1]}</span>
+            <span className="sr-only" aria-live="polite">{chapters[index][0]} · {chapters[index][1]}</span>
           </div>
         </div>
       </div>

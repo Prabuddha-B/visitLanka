@@ -1,26 +1,16 @@
-// Each row stores the year, title, story, image path relative to public/images, and alternative text.
-export const milestones = [
-  ['2019', 'The first train notes', 'We began in Kandy with a notebook of favourite stops on the railway to Ella. Friends passed it along, adding walks and places to eat.', 'recommendations/ella.webp', 'Nine Arch Bridge winding through the forest at Ella'],
-  ['2022', 'Across the island', 'We followed the tracks to the coast and headed inland to Dambulla. Local writers and photographers helped turn our notes into an island guide.', 'mirissa.webp', 'Turquoise water swirling around boulders off Mirissa Beach'],
-  ['2025', 'Beyond Sri Lanka', 'Readers planning their first trips abroad inspired us to add city guides for Japan, Canada and Australia, each with local times and tips.', 'recommendations/sydney.webp', 'Sydney Opera House on the harbour'],
+// Destination chapters in the About carousel.
+export const chapters = [
+  ['01', 'Ella by rail', 'The railway winds through Sri Lanka’s hill country. Near Ella, the Nine Arch Bridge spans a green valley on the line to Badulla.', 'recommendations/ella.webp', 'Nine Arch Bridge near Ella'],
+  ['02', 'On the south coast', 'At Mirissa, rocky headlands frame a crescent of sand. Follow the coast west toward Unawatuna and Galle.', 'mirissa.webp', 'Water swirling around rocks off Mirissa Beach'],
+  ['03', 'Beyond Sri Lanka', 'Compare destinations in Japan, Canada and Australia. In Sydney, the ferry to Manly leaves from Circular Quay.', 'recommendations/sydney.webp', 'Sydney Opera House on the harbour'],
 ]
 
 export const team = [
   {
     initials: 'PB', name: 'Prabuddha Bandara', role: 'Developer',
-    bio: 'Prabuddha builds the destination search and interactive island journey.',
-    detail: 'He tests the guide with a keyboard and on small screens so readers can plan on the move.',
+    bio: 'Prabuddha developed VisitLanka and its interactive island journey.',
+    detail: 'The project combines destination search, itinerary planning and a 3D interpretation of Sigiriya.',
     github: 'https://github.com/Prabuddha-B',
-  },
-  {
-    initials: 'AS', name: 'Amaya Silva', role: 'Travel Editor',
-    bio: 'Amaya turns field notes into practical itineraries.',
-    detail: 'She checks place names with local contributors and explains the customs visitors should know before entering sacred sites.',
-  },
-  {
-    initials: 'RP', name: 'Ravi Perera', role: 'Photo Editor',
-    bio: 'Ravi selects photographs that help readers recognise a place.',
-    detail: 'He verifies locations and permissions, prepares mobile crops and writes descriptions for screen readers.',
   },
 ]
 
@@ -29,5 +19,5 @@ export const guidance = [
   ['Check the details', 'Confirm the spelling, location and time zone. Verify opening hours, access rules and fees with the venue and note the date checked.'],
   ['Choose photographs responsibly', 'Confirm the image shows the right place. Obtain permission from identifiable subjects and document the photographer, licence and credit.'],
   ['Write for accessibility', 'Use plain language and descriptive links. Add concise alt text to meaningful images and describe steps, steep paths and accessible entrances when verified.'],
-  ['Submit for review', 'Send the draft, sources and image credits to Amaya and Ravi. Resolve their questions and obtain editorial approval before publication.'],
+  ['Submit for review', 'Use the Contact page to share a correction with the developer. Include the source and the date you checked it.'],
 ]

@@ -49,9 +49,9 @@ function Story() {
     <section className="about-width about-section about-split" id="story" tabIndex={-1}>
       <div>
         <h2>Our <em>story</em></h2>
-        <p className="story-lead">It started with a question on the train out of Kandy. Where would you get off if you had a day to spare?</p>
-        <p>VisitLanka is a travel guide built in Sri Lanka. We bring local knowledge, photography and practical advice together to help you choose where to go and how to spend your time there.</p>
-        <p>We value accuracy, curiosity and respect for the people who call these places home. We recommend local guides, explain temple etiquette and encourage visitors to give wildlife space and leave trails as they found them.</p>
+        <p className="story-lead">Where would you go if you had a day to spare in Sri Lanka?</p>
+        <p>VisitLanka is an independent travel guide developed by Prabuddha Bandara. Explore Sri Lanka, compare destinations and build an itinerary in your browser.</p>
+        <p>The travel studio connects saved places with a map, personal notes and weather forecasts. Confirm opening times, admission fees and access rules with the venue before you leave.</p>
       </div>
       <figure className="story-photos">
         <div className="story-main">
@@ -60,7 +60,7 @@ function Story() {
         <div className="story-inset">
           <img loading="lazy" src={images + 'recommendations/mirissa.webp'} alt="Coconut palms above the ocean at Mirissa" />
         </div>
-        <figcaption>Mirissa · Southern Province <span>5°57′ N &nbsp; 80°28′ E</span></figcaption>
+        <figcaption>Mirissa · Southern Province <span>South coast</span></figcaption>
       </figure>
     </section>
   )
@@ -90,7 +90,7 @@ function Monogram({ initials }) {
 function Team() {
   return (
     <section className="about-width about-section">
-      <h2>Meet the <em>team</em></h2>
+      <h2>Meet the <em>developer</em></h2>
       <div className="team">
         {team.map(person => (
           <article key={person.name}>
@@ -129,7 +129,7 @@ function Contributors() {
     <section className="about-width about-section about-split contributors">
       <div>
         <h2>Guidance for <em>contributors</em></h2>
-        <p>From your first conversation with a local guide to the final photo credit, follow these five steps before we publish your story.</p>
+        <p>Use this checklist when suggesting a correction or contributing a destination guide.</p>
       </div>
       <div>
         {guidance.map(([title, detail], i) => (
@@ -154,7 +154,7 @@ const kandyTime = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit',
 })
 
-// The address is illustrative. The map and external link point to central Kandy.
+// Destination map and local time.
 function Office() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
@@ -166,9 +166,8 @@ function Office() {
     <section className="office">
       <div className="office-panel">
         <div className="office-time"><Pin />Kandy · <time dateTime={now.toISOString()}>{kandyTime.format(now)} local time</time></div>
-        <h2>Our <em>office</em></h2>
-        <address>12 Lake Lane, Kandy, Sri Lanka</address>
-        <p>This is a sample address. The map shows central Kandy.</p>
+        <h2>Explore <em>Kandy</em></h2>
+        <p>Use this map of central Kandy to explore the area around the lake and the Temple of the Sacred Tooth Relic.</p>
         <a href="https://www.openstreetmap.org/#map=14/7.2906/80.6337">Open in Maps <span aria-hidden="true">↗</span></a>
       </div>
       <iframe title="Map of central Kandy, Sri Lanka" loading="lazy"

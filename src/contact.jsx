@@ -34,10 +34,10 @@ function KandyClock() {
 
 function ContactInfo() {
   return (
-    <section className="contact-info" aria-label="Office and social links">
+    <section className="contact-info" aria-label="Project and social links">
       <div>
-        <p className="results-label">Kandy office</p>
-        <address>12 Lake Lane, Kandy, Sri Lanka <span>(sample address)</span></address>
+        <p className="results-label">VisitLanka developer</p>
+        <p>Prabuddha Bandara</p>
       </div>
       <KandyClock />
       <div className="social-links">
@@ -96,7 +96,7 @@ function Contact() {
               <h1>Let’s start a <em>conversation.</em></h1>
             </div>
             <div className="contact-welcome">
-              <p>Planning a trip or spotted a detail we should update? Tell us which destination you have in mind.</p>
+              <p>Spotted an error? Share the destination name and a link to the source so I can check it.</p>
               <span><i aria-hidden="true" />Pasikuda · Sri Lanka</span>
             </div>
           </div>
