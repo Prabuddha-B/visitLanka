@@ -174,7 +174,7 @@
 .journey-layout { grid-template-columns: .8fr 1.2fr; row-gap: 1.6rem; }
 .year-stories { display: grid; align-self: end; }
 .year-stories > div { grid-area: 1/1; }
-.year-stories time { color: var(--gold); display: block; font: 500 clamp(5rem, 8vw, 8rem)/.95 var(--editorial); margin-bottom: 1.6rem; }
+.year-stories .chapter-number { color: var(--gold); display: block; font: 500 clamp(5rem, 8vw, 8rem)/.95 var(--editorial); margin-bottom: 1.6rem; }
 .year-stories h3 { font-size: clamp(2rem, 2.8vw, 3.2rem); }
 .year-photos { grid-area: 1/2/3/3; position: relative; min-height: 26vw; align-self: stretch; }
 .year-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -292,7 +292,7 @@
   .about-hero .results-label, .hero-base span { font-size: .66rem; }
   .about h2 { font-size: clamp(2.55rem, 11vw, 3.4rem); }
   .year-selector { margin: 1.6rem 0 2rem; }
-  .year-stories time { font-size: 4rem; margin-bottom: 1rem; }
+  .year-stories .chapter-number { font-size: 4rem; margin-bottom: 1rem; }
   .year-selector button { font-size: 1.8rem; }
   .story-main { height: 72vw; }
   .story-inset { width: 41%; }
@@ -303,3 +303,5 @@
 .photo-credit summary { cursor: pointer; width: fit-content; }
 .photo-credit p { margin-top: .65rem; }
 .photo-credit a { text-decoration: underline; }
+
+.team > :only-child { grid-column: 1 / -1; max-width: 44rem; }
