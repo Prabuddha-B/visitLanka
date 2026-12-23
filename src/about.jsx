@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import IslandJournal, { PrabuddhaLinkedIn } from './components/IslandJournal'
 import AboutJourney from './sections/AboutJourney'
 import useAboutMotion from './hooks/useAboutMotion'
-import { guidance, team } from './data/about'
+import { guidance, features } from './data/about'
 import './styles/main.css'
 import './styles/about.css'
 
@@ -66,57 +67,58 @@ function Story() {
   )
 }
 
-function Monogram({ initials }) {
-  return (
-    <div className="profile-art" aria-hidden="true">
-      <svg className="contours" viewBox="0 0 400 160" fill="none" stroke="currentColor">
-        {Array.from({ length: 24 }, (_, i) => (
-          <path key={i} transform={`translate(${i * 3} ${i * 8 - 115})`}
-            d="M-120 35C5 140 54 -60 131 39S234 170 284 73 361 40 429 -15" />
-        ))}
-      </svg>
-      <div className="monogram">
-        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor">
-          <circle cx="50" cy="50" r="43" />
-          <circle cx="50" cy="50" r="48" strokeDasharray="1 4" />
-          <path d="m50 2 4 5-4 5-4-5Z" fill="currentColor" />
-        </svg>
-        {initials}
-      </div>
-    </div>
-  )
-}
+function Developer() {
+  const [index, setIndex] = useState(0)
+  const feature = features[index]
+  const move = delta => setIndex(i => (i + delta + features.length) % features.length)
 
-function Team() {
   return (
-    <section className="about-width about-section">
-      <h2>Meet the <em>developer</em></h2>
-      <div className="team">
-        {team.map(person => (
-          <article key={person.name}>
-            <Monogram initials={person.initials} />
-            <div className="profile-copy">
-              <h3>{person.name}</h3>
-              <p className="team-role">{person.role}</p>
-              <p>{person.bio}</p>
-              <details>
-                <summary>More about {person.name.split(' ')[0]}</summary>
-                <p>{person.detail}</p>
-              </details>
-              {person.github && (
-                <div className="profile-links">
-                  <a href={person.github} aria-label="Prabuddha Bandara on GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.6v-2c-3.4.7-4.1-1.5-4.1-1.5-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.6.9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.8 7c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 5.5 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.5c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11 11 0 0 0 12 1Z" />
-                    </svg>
-                    GitHub
-                  </a>
-                  <PrabuddhaLinkedIn />
-                </div>
-              )}
+    <section className="about-width about-section maker" aria-labelledby="developer">
+      <h2 id="developer">Meet the <em>developer</em></h2>
+      <div className="maker-grid">
+        <article className="maker-bio">
+          <header>
+            <div className="maker-avatar" aria-hidden="true">
+              PB
+              <img loading="lazy" src="https://avatars.githubusercontent.com/u/196282765?s=200"
+                alt="" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true }} />
             </div>
-          </article>
-        ))}
+            <div>
+              <span className="maker-label">Developer · Sri Lanka</span>
+              <h3>Prabuddha Bandara</h3>
+            </div>
+          </header>
+          <p>I built VisitLanka to help you turn a place that catches your eye into a trip you can plan. You can explore Sigiriya in 3D, save a beach for later and map out the stops in between.</p>
+          <div className="maker-stack" aria-label="Built with">
+            {['React', 'TypeScript', 'GSAP', 'Three.js'].map(item => <span key={item}>{item}</span>)}
+          </div>
+          <div className="maker-links">
+            <a href="https://github.com/Prabuddha-B"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 1a11 11 0 0 0-3.5 21.4c.6.1.8-.2.8-.6v-2c-3.4.7-4.1-1.5-4.1-1.5-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.6.9.1-.7.4-1.2.7-1.5-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.8 7c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 5.5 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.5c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11 11 0 0 0 12 1Z" />
+                    </svg> GitHub</a>
+            <PrabuddhaLinkedIn />
+            <a href={import.meta.env.BASE_URL + 'contact.html'}>Get in touch <ArrowUpRight size={17} /></a>
+          </div>
+        </article>
+        <div className="maker-gallery" role="group" aria-label="VisitLanka features" aria-roledescription="carousel">
+          <img key={feature.image} loading="lazy" src={images + feature.image} alt="" />
+          <div className="maker-tools">
+            <a href="https://github.com/Prabuddha-B/visitLanka"><CodeXml size={18} /> Source code <ArrowUpRight size={16} /></a>
+            <div>
+              <button onClick={() => move(-1)} aria-label="Previous feature"><ArrowLeft size={18} /></button>
+              <button onClick={() => move(1)} aria-label="Next feature"><ArrowRight size={18} /></button>
+            </div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <span className="maker-label">Inside VisitLanka &nbsp; / &nbsp; 0{index + 1} of 0{features.length}</span>
+            <h3>{feature.title}</h3>
+            <a className="feature-open" href={import.meta.env.BASE_URL + feature.href}
+              target={index === 0 ? '_blank' : undefined} rel="noopener noreferrer">
+              {feature.action} <ArrowUpRight size={18} />
+              {index === 0 && <span className="sr-only"> (opens in a new tab)</span>}
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -188,7 +190,7 @@ function About() {
         <Story />
         <IslandJournal />
         <AboutJourney />
-        <Team />
+        <Developer />
         <Contributors />
         <Office />
         <details className="about-width photo-credit">
