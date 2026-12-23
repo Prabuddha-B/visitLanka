@@ -5,13 +5,10 @@ export const chapters = [
   ['03', 'Beyond Sri Lanka', 'Compare destinations in Japan, Canada and Australia. In Sydney, the ferry to Manly leaves from Circular Quay.', 'recommendations/sydney.webp', 'Sydney Opera House on the harbour'],
 ]
 
-export const team = [
-  {
-    initials: 'PB', name: 'Prabuddha Bandara', role: 'Developer',
-    bio: 'Prabuddha developed VisitLanka and its interactive island journey.',
-    detail: 'The project combines destination search, itinerary planning and a 3D interpretation of Sigiriya.',
-    github: 'https://github.com/Prabuddha-B',
-  },
+export const features = [
+  { title: 'Sigiriya in 3D', image: 'sigiriya.webp', href: 'sigiriya.html', action: 'Launch the tour' },
+  { title: 'Destination search', image: 'mirissa.webp', href: 'index.html?explore=1', action: 'Explore places' },
+  { title: 'Trip planner', image: 'travel/planner-hero.jpg', href: 'planner.html', action: 'Plan a trip' },
 ]
 
 export const guidance = [
