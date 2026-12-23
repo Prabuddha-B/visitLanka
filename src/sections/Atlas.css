@@ -71,3 +71,55 @@
   .island.atlas .hero[id] .hero-copy { bottom:25%; }
   .atlas #sigiriya h1 { font-size:23svh; }
 }
+
+/* Keep the tour keyboard-accessible outside the decorative route map. */
+.atlas .sigiriya-tour {
+  position: absolute;
+  right: max(4vw, calc(9% + 8svh - 104px));
+  bottom: max(13svh, 76px);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 208px;
+  min-height: 44px;
+  border-radius: 99px;
+  border: 1px solid #ffe09a;
+  color: #ffe09a;
+  background: #091c19bf;
+  box-shadow: 0 0 22px #ffcf6b29;
+  text-decoration: none;
+  text-transform: uppercase;
+  font: 700 11px/1 Manrope, sans-serif;
+  letter-spacing: .06em;
+}
+.sigiriya-tour span {
+  position: absolute;
+  right: 4px;
+  top: -11px;
+  border-radius: 99px;
+  padding: 5px 9px;
+  font-size: 9px;
+  color: #17271e;
+  background: #ffe09a;
+}
+.atlas .sigiriya-tour:is(:hover, :focus-visible) {
+  background: #ffe09a;
+  color: #091c19;
+  outline: 2px solid #fff8db;
+  outline-offset: 4px;
+}
+@media (min-width:961px) and (aspect-ratio > 1/1) {
+  .atlas[data-chapter="0"].pinned .atlas-map, #sigiriya .atlas-map {
+    top: min(43%, calc(63% - 70px - 13svh));
+  }
+}
+@media (max-width:960px), (max-aspect-ratio:1/1), (max-height:600px) {
+  .atlas .sigiriya-tour { left: 6%; right: auto; bottom: calc(4svh + 64px); }
+  .island.atlas #sigiriya.hero .hero-copy { bottom: calc(4svh + 130px); }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .atlas .sigiriya-tour { left: auto; right: 4%; }
+  .island.atlas #sigiriya.hero .hero-copy { bottom: calc(4svh + 70px); max-width: 48%; }
+}

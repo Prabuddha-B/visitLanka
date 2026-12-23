@@ -4,8 +4,6 @@ import {
   Landmark,
   Building2,
   Umbrella,
-  LayoutGrid,
-  List,
   SlidersHorizontal,
   X,
   MapPin,
@@ -202,18 +200,29 @@ export function DiscoveryControls({
           <option value="az">Name A–Z</option>
           <option value="za">Name Z–A</option>
         </select>
-        <div role="group" aria-label="View">
-          {(['grid', 'list'] as const).map((view) => (
-            <button
-              key={view}
-              aria-label={view + ' view'}
-              aria-pressed={state.view === view}
-              onClick={() => update({ view })}
-            >
-              {view === 'grid' ? <LayoutGrid /> : <List />}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="view-toggle"
+          aria-label="Grid view"
+          aria-pressed={state.view === 'grid'}
+          title={state.view === 'grid' ? 'Switch to list view' : 'Switch to grid view'}
+          onClick={() => update({ view: state.view === 'grid' ? 'list' : 'grid' })}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            {[3, 14].map((y) => (
+              <g key={y}>
+                <rect className="bullet" x="3" y={y} width="7" height="7" rx="1.8"
+                  style={{ transformOrigin: `4.5px ${y + 3.5}px` }} />
+                <rect className="line" x="14" y={y} width="7" height="7" rx="1.8"
+                  style={{ transformOrigin: `14px ${y + 3.5}px` }} />
+              </g>
+            ))}
+            <g className="middle">
+              <circle cx="4.5" cy="12" r="1.15" />
+              <rect x="8.8" y="11.05" width="12.2" height="1.9" rx=".95" />
+            </g>
+          </svg>
+        </button>
       </div>
       {chips.length > 0 && (
         <div className="activeChips">
