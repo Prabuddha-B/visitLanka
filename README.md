@@ -20,6 +20,16 @@ Discover destinations, experience Sri Lanka and transform inspiration into perso
 
 ---
 
+## Project complete · 23 December 2026
+
+Development has concluded. This public repository preserves the final VisitLanka project for portfolio review. The project is no longer actively maintained or accepting contributions.
+
+[Explore Sigiriya in 3D](https://prabuddha-b.github.io/visitLanka/sigiriya.html) · [View the final application changes](https://github.com/Prabuddha-B/visitLanka/pull/8) · [Read the changelog](CHANGELOG.md)
+
+### Reuse and permissions
+
+GitHub users can view and fork this public repository under [GitHub’s Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service). For other uses of my original code or design that require permission, please [contact me on LinkedIn](https://www.linkedin.com/in/prabuddhabandara/) before publishing or distributing your work. Third-party software, images and other materials remain subject to their respective licenses and rights.
+
 ##  Discover VisitLanka
 
 VisitLanka is a frontend travel discovery and itinerary planning application that combines cinematic storytelling, interactive maps, live weather forecasts and personalized travel journals.
@@ -301,6 +311,8 @@ Pull requests targeting `dev` and `main` trigger automated validation. Productio
 - JSON export allows users to back up and transfer their trips.
 - Weather availability depends on the external forecast service and supported forecast dates.
 - Map connections illustrate itinerary order. They do not provide turn-by-turn navigation.
+- The contact form opens a draft in the visitor’s email app. The visitor sends the message.
+- The 3D tour is an artistic interpretation. Saving a visit on this device does not reserve tickets.
 - The application requires no dedicated backend or database.
 
 

@@ -7,7 +7,15 @@ with version numbers following [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased] — VisitLanka 2.0
+## [Final project update] — 2026-12-23
+
+Development concluded with the following changes after VisitLanka 2.0.
+
+- Added the interactive Sigiriya 3D tour and a single animated grid/list control.
+- Linked to official visitor information, clarified weather estimates and replaced simulated ticket confirmations with locally saved visit plans.
+- Replaced sample contact and team information with developer details, a feature gallery and an email draft form.
+
+## [2.0.0] — VisitLanka 2.0
 
 ### Added
 
@@ -126,5 +134,6 @@ JavaScript Programming Essentials final project.
 
 ---
 
-[Unreleased]: https://github.com/Prabuddha-B/visitLanka/compare/v1.0.0...feature/visitlanka-v2
+[Final project update]: https://github.com/Prabuddha-B/visitLanka/compare/ec05dfb6f019f10a6859cbd6ac7fd18e2a3333eb...b40499dea6553573de85ba43eaccd130c364d0ce
+[2.0.0]: https://github.com/Prabuddha-B/visitLanka/commit/ec05dfb6f019f10a6859cbd6ac7fd18e2a3333eb
 [1.0.0]: https://github.com/Prabuddha-B/visitLanka/releases/tag/v1.0.0
