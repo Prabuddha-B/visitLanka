@@ -73,26 +73,46 @@
 }
 
 .contact-form {
-  --ink: #f4f8f8;
-  --muted: #c3d1d9;
-  --line: #bddeee32;
-  --sun: #ffda89;
-  --wash: #bfeaff0d;
+  --ink: #133529;
+  --muted: #435c53;
+  --line: #81948b;
+  --sun: #91401e;
+  --wash: #fffdf8;
+  --hint: #54695f;
+  --selected: #ffefd0;
+  --action: #133529;
+  --action-text: #fffdf8;
+  --action-hover: #245742;
+  color-scheme: light;
   color: var(--ink);
-  background: radial-gradient(ellipse at 100% 22%, #0c2b37, transparent 78%), #091827;
+  background: radial-gradient(ellipse at 100% 22%, #faeed4, transparent 78%), #f7f5ef;
   padding: clamp(2rem, 4vw, 5rem) clamp(1.2rem, 3vw, 4rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   container-type: inline-size;
 }
+[data-theme="dark"] .contact-form {
+  --ink: #f4f8f8;
+  --muted: #c3d1d9;
+  --line: #758998;
+  --sun: #ffda89;
+  --wash: #bfeaff0d;
+  --hint: #becfdd;
+  --selected: #ffda891a;
+  --action: linear-gradient(110deg,#ffe3a4,#ffcd70);
+  --action-text: #121e26;
+  --action-hover: #ffebbd;
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 100% 22%, #0c2b37, transparent 78%), #091827;
+}
 .contact-form h2 { font: 600 clamp(2.8rem, 6.8cqw, 4.6rem)/1 var(--editorial); letter-spacing: -.03em; }
 .contact-form p { margin-top: .65rem; color: var(--muted); line-height: 1.65; }
 #topics { margin: clamp(1.6rem, 5.5cqw, 3rem) 0; min-width: 0; }
-#topics legend { color: #acc1cc; text-transform: uppercase; font: 700 .74rem Manrope,sans-serif; letter-spacing: .1em; margin-bottom: .8rem; }
+#topics legend { color: var(--muted); text-transform: uppercase; font: 700 .74rem Manrope,sans-serif; letter-spacing: .1em; margin-bottom: .8rem; }
 .topic-options, .message-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .topic-options label { position: relative; cursor: pointer; flex: 1 0 auto; }
-.topic-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.topic-options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .topic-options span, .message-actions button {
   display: flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 46px; padding: .68rem .8rem; border-radius: .65rem;
@@ -103,27 +123,29 @@
 }
 .topic-options svg { color: var(--sun); flex-shrink: 0; }
 .topic-options label:hover span, .topic-options :checked + span {
-  color: var(--sun); border-color: var(--sun); background: #ffda8914;
+  color: var(--sun); border-color: var(--sun); background: var(--selected);
 }
 .topic-options :checked + span { box-shadow: inset 0 -3px var(--sun); }
 .contact-form :is(button,input,textarea,a):focus-visible, .topic-options input:focus-visible + span {
-  outline: 2px solid white; outline-offset: 3px;
+  outline: 2px solid var(--ink); outline-offset: 3px;
 }
 .message-panel {
   padding: clamp(1rem, 3.5cqw, 2rem); border-radius: .95rem;
   display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem;
-  box-shadow: 0 15px 45px #0001; color-scheme: dark;
+  box-shadow: 0 15px 45px #0001;
 }
 .message-panel :is(input,textarea) {
   min-width: 0; width: 100%; border-radius: .5rem; font-size: 1rem;
   padding: .78rem .9rem; color: var(--ink);
 }
-.message-panel ::placeholder { color: #afc0cd; opacity: 1; font-size: .9rem; }
+.message-panel :is(input,textarea):focus { border-color: var(--sun); }
+.message-panel :is(input,textarea):autofill { -webkit-text-fill-color: var(--ink); box-shadow: inset 0 0 0 1000px var(--card, #fffdf8); }
+.message-panel ::placeholder { color: var(--hint); opacity: 1; font-size: .9rem; }
 .message-panel textarea { resize: vertical; min-height: 7rem; }
 .message-panel :is(textarea,div) { grid-column: 1/-1; }
 .message-actions { align-items: center; gap: 1rem; }
-.message-actions button { background: linear-gradient(110deg,#ffe3a4,#ffcd70); color: #121e26; padding-inline: 1rem; }
-.message-actions button:hover { background: #ffebbd; }
+.message-actions button { background: var(--action); color: var(--action-text); padding-inline: 1rem; }
+.message-actions button:hover { background: var(--action-hover); }
 .message-actions small { color: var(--muted); flex: 1 1 12rem; font-size: .78rem; }
 .message-panel [role=status] { overflow-wrap: anywhere; font-size: .88rem; }
 .message-panel a { color: var(--sun); text-decoration: underline; }
